@@ -370,6 +370,22 @@ def audit_one_seed(
             "feature_change_observation_count": 0,
             "known_host_reobservations": 0,
             "aged_host_refresh_count": 0,
+            "field_post_initial_supplied_counts": {
+                field: 0
+                for field in sorted(runner.observation_memory.host_record_keys)
+            },
+            "field_post_initial_value_changed_counts": {
+                field: 0
+                for field in sorted(runner.observation_memory.host_record_keys)
+            },
+            "field_post_initial_value_unchanged_counts": {
+                field: 0
+                for field in sorted(runner.observation_memory.host_record_keys)
+            },
+            "field_post_initial_newly_observed_counts": {
+                field: 0
+                for field in sorted(runner.observation_memory.host_record_keys)
+            },
             "freshness_by_observation_step": [],
             "action_counts": {},
         }
@@ -486,6 +502,21 @@ def audit_one_seed(
                     ):
                         metrics["changed_host_field_count"] += 1
                         record_changed = True
+
+                # Count each evidence-group key supplied after the initial
+                # observation separately from whether its content changed.
+                for field in metrics["field_post_initial_supplied_counts"]:
+                    if field not in incoming:
+                        continue
+
+                    metrics["field_post_initial_supplied_counts"][field] += 1
+
+                    if field not in previous_record:
+                        metrics["field_post_initial_newly_observed_counts"][field] += 1
+                    elif values_equal(previous_record[field], incoming[field]):
+                        metrics["field_post_initial_value_unchanged_counts"][field] += 1
+                    else:
+                        metrics["field_post_initial_value_changed_counts"][field] += 1
 
                 if record_changed:
                     metrics["host_records_with_changed_fields"] += 1
@@ -647,6 +678,8 @@ def main():
             "unobserved_fields_are_not_assigned_age_zero": True,
             "ttl_enforced": False,
             "freshness_changes_policy_actions": False,
+            "field_refresh_counts_are_separate_from_content_change_counts": True,
+            "field_refresh_counts_exclude_initial_observation": True,
             "deterministic_actions": True,
             "training_performed": False,
             "checkpoint_modified": False,
