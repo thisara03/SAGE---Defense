@@ -15,6 +15,13 @@ import json
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+import sys
+
+# Make the repository root importable when this file is launched directly
+# with: python experiments\\observation_memory_multiseed_audit.py
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 import numpy as np
 import torch
