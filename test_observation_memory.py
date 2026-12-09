@@ -1,4 +1,4 @@
-﻿import unittest
+import unittest
 
 from environment.observation_adapter import ObservationAdapter
 from environment.observation_memory import ObservationMemory
@@ -57,6 +57,56 @@ class ObservationMemoryTests(unittest.TestCase):
         self.assertEqual(status["latest_action"], "Monitor")
         self.assertEqual(status["max_host_age_steps"], 1)
 
+    def test_host_age_increases_when_host_is_not_reobserved(self):
+        self.memory.update(
+            "blue_agent_0",
+            {"host_a": self.host_record()},
+        )
+
+        first_status = self.memory.status("blue_agent_0")
+        self.assertEqual(first_status["host_age_steps"]["host_a"], 0)
+
+        self.memory.update(
+            "blue_agent_0",
+            {"success": "IN_PROGRESS"},
+        )
+        self.memory.update(
+            "blue_agent_0",
+            {"success": "IN_PROGRESS", "action": "Sleep"},
+        )
+
+        status = self.memory.status("blue_agent_0")
+
+        self.assertEqual(status["observation_step"], 3)
+        self.assertEqual(status["host_age_steps"]["host_a"], 2)
+        self.assertEqual(status["max_host_age_steps"], 2)
+
+    def test_host_age_resets_when_host_reappears(self):
+        self.memory.update(
+            "blue_agent_0",
+            {"host_a": self.host_record()},
+        )
+        self.memory.update(
+            "blue_agent_0",
+            {"success": "IN_PROGRESS"},
+        )
+
+        aged_status = self.memory.status("blue_agent_0")
+        self.assertEqual(aged_status["host_age_steps"]["host_a"], 1)
+
+        self.memory.update(
+            "blue_agent_0",
+            {"host_a": {"Processes": [{"PID": 456}]}},
+        )
+
+        refreshed_status = self.memory.status("blue_agent_0")
+        snapshot = self.memory.snapshot("blue_agent_0")
+
+        self.assertEqual(refreshed_status["host_age_steps"]["host_a"], 0)
+        self.assertEqual(snapshot["host_a"]["Processes"], [{"PID": 456}])
+        self.assertIn("System info", snapshot["host_a"])
+        self.assertIn("Interface", snapshot["host_a"])
+
     def test_partial_host_update_preserves_unmentioned_fields(self):
         self.memory.update(
             "blue_agent_0",
@@ -77,6 +127,7 @@ class ObservationMemoryTests(unittest.TestCase):
         features = self.adapter.extract_features(snapshot)
 
         self.assertEqual(features.shape, (16,))
+        self.assertEqual(float(features[4]), 0.0)
 
     def test_memory_is_isolated_between_agents(self):
         self.memory.update(
