@@ -153,6 +153,56 @@ def collect_empty_list_fields(value: Any, prefix: str = "") -> list[str]:
     return found
 
 
+def summarize_host_ages(age_map: dict) -> dict:
+    """Summarize observed host ages without enforcing a TTL or policy rule."""
+
+    ages = np.asarray(list(age_map.values()), dtype=np.int64)
+
+    if ages.size == 0:
+        return {
+            "host_count": 0,
+            "mean_age_steps": None,
+            "median_age_steps": None,
+            "p95_age_steps": None,
+            "max_age_steps": None,
+            "age_buckets": {
+                "age_0": 0,
+                "age_1_2": 0,
+                "age_3_5": 0,
+                "age_6_10": 0,
+                "age_11_plus": 0,
+            },
+            "hosts_older_than": {
+                "3_steps": 0,
+                "5_steps": 0,
+                "10_steps": 0,
+            },
+        }
+
+    if np.any(ages < 0):
+        raise ValueError("Host observation ages cannot be negative")
+
+    return {
+        "host_count": int(ages.size),
+        "mean_age_steps": float(np.mean(ages)),
+        "median_age_steps": float(np.median(ages)),
+        "p95_age_steps": float(np.percentile(ages, 95)),
+        "max_age_steps": int(np.max(ages)),
+        "age_buckets": {
+            "age_0": int(np.count_nonzero(ages == 0)),
+            "age_1_2": int(np.count_nonzero((ages >= 1) & (ages <= 2))),
+            "age_3_5": int(np.count_nonzero((ages >= 3) & (ages <= 5))),
+            "age_6_10": int(np.count_nonzero((ages >= 6) & (ages <= 10))),
+            "age_11_plus": int(np.count_nonzero(ages >= 11)),
+        },
+        "hosts_older_than": {
+            "3_steps": int(np.count_nonzero(ages > 3)),
+            "5_steps": int(np.count_nonzero(ages > 5)),
+            "10_steps": int(np.count_nonzero(ages > 10)),
+        },
+    }
+
+
 def clone_parameters(models: dict[str, torch.nn.Module]) -> dict:
     return {
         model_name: {
@@ -289,8 +339,18 @@ def audit_one_seed(
             "removed_host_count": 0,
             "empty_list_field_count": 0,
             "feature_change_observation_count": 0,
+            "known_host_reobservations": 0,
+            "aged_host_refresh_count": 0,
+            "freshness_by_observation_step": [],
             "action_counts": {},
         }
+
+        agent_metrics[agent]["freshness_by_observation_step"].append({
+            "observation_step": status["observation_step"],
+            **summarize_host_ages(
+                runner.observation_memory.status(agent)["host_age_steps"]
+            ),
+        })
 
     steps_completed = 0
     terminated = False
@@ -325,8 +385,25 @@ def audit_one_seed(
                 set(memory.host_record_keys),
             )
 
+            # Capture previous ages before exactly one memory update.
+            previous_ages = memory.status(agent)["host_age_steps"]
+
             # Update memory exactly once for this agent and simulation step.
             feature_array = memory.update(agent, raw_observation)
+
+            current_status = memory.status(agent)
+            metrics = agent_metrics[agent]
+            metrics["known_host_reobservations"] += sum(
+                hostname in before for hostname in incoming_records
+            )
+            metrics["aged_host_refresh_count"] += sum(
+                previous_ages.get(hostname, 0) > 0
+                for hostname in incoming_records
+            )
+            metrics["freshness_by_observation_step"].append({
+                "observation_step": current_status["observation_step"],
+                **summarize_host_ages(current_status["host_age_steps"]),
+            })
 
             features = torch.as_tensor(
                 feature_array,
@@ -413,6 +490,14 @@ def audit_one_seed(
             "mean_host_age_steps": (
                 float(np.mean(ages)) if ages else None
             ),
+            "final_host_age_summary": summarize_host_ages(
+                status["host_age_steps"]
+            ),
+            "freshness_by_observation_step": (
+                metrics["freshness_by_observation_step"]
+            ),
+            "known_host_reobservations": metrics["known_host_reobservations"],
+            "aged_host_refresh_count": metrics["aged_host_refresh_count"],
             "observation_step": status["observation_step"],
             "raw_observation_count": status["raw_observation_count"],
             "host_update_count": status["host_update_count"],
@@ -495,6 +580,16 @@ def main():
             "observation_size": OBSERVATION_SIZE,
             "global_state_size": GLOBAL_STATE_SIZE,
             "action_size": ACTION_SIZE,
+            "freshness_age_bands": {
+                "age_0": 0,
+                "age_1_2": "1-2",
+                "age_3_5": "3-5",
+                "age_6_10": "6-10",
+                "age_11_plus": "11+",
+            },
+            "freshness_thresholds_are_descriptive_only": True,
+            "ttl_enforced": False,
+            "freshness_changes_policy_actions": False,
             "deterministic_actions": True,
             "training_performed": False,
             "checkpoint_modified": False,
@@ -504,7 +599,9 @@ def main():
         "interpretation_note": (
             "This is an observation-memory behavior audit using a legacy "
             "episode-20 checkpoint only to drive deterministic actions. "
-            "It is not a corrected-policy performance evaluation."
+            "It is not a corrected-policy performance evaluation. Host-age "
+            "bands are descriptive only; no host TTL, deletion, action "
+            "restriction, or model-input change is applied."
         ),
     }
 
