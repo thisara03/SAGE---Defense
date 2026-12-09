@@ -1,0 +1,40 @@
+# Python environments
+venv/
+.venv/
+env/
+
+# Python caches
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+*.py[cod]
+
+# Keep the recovered runner bytecode required by the local wrapper.
+!mappo/environment_runner_recovered.pyc
+
+# Model checkpoints and serialized weights
+*.pth
+*.pt
+*.ckpt
+
+# Backup and abandoned-edit artifacts
+*.bak
+*.backup
+*.audit_backup
+*.failed_edit
+*.pre_*
+*_damaged_backup.py
+*.incorrect_backup.py
+
+# Logs and local secrets
+logs/
+*.log
+.env
+.env.*
+!.env.example
+
+# IDE and operating-system metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
