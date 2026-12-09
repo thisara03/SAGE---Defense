@@ -203,6 +203,35 @@ def summarize_host_ages(age_map: dict) -> dict:
     }
 
 
+def summarize_field_ages(
+    field_age_map: dict,
+    unobserved_fields_by_host: dict,
+    field_names: list[str],
+) -> dict:
+    """Summarize observed and never-observed ages separately per evidence field."""
+
+    summaries = {}
+
+    for field_name in field_names:
+        observed_ages = {
+            hostname: fields[field_name]
+            for hostname, fields in field_age_map.items()
+            if field_name in fields
+        }
+        unobserved_count = sum(
+            field_name in fields
+            for fields in unobserved_fields_by_host.values()
+        )
+
+        summaries[field_name] = {
+            "observed_host_count": len(observed_ages),
+            "never_observed_host_count": int(unobserved_count),
+            "age_summary": summarize_host_ages(observed_ages),
+        }
+
+    return summaries
+
+
 def clone_parameters(models: dict[str, torch.nn.Module]) -> dict:
     return {
         model_name: {
@@ -347,8 +376,13 @@ def audit_one_seed(
 
         agent_metrics[agent]["freshness_by_observation_step"].append({
             "observation_step": status["observation_step"],
-            **summarize_host_ages(
-                runner.observation_memory.status(agent)["host_age_steps"]
+            "host_age_summary": summarize_host_ages(
+                status["host_age_steps"]
+            ),
+            "field_age_summary": summarize_field_ages(
+                status["host_field_age_steps"],
+                status["host_unobserved_fields"],
+                sorted(runner.observation_memory.host_record_keys),
             ),
         })
 
@@ -402,7 +436,14 @@ def audit_one_seed(
             )
             metrics["freshness_by_observation_step"].append({
                 "observation_step": current_status["observation_step"],
-                **summarize_host_ages(current_status["host_age_steps"]),
+                "host_age_summary": summarize_host_ages(
+                    current_status["host_age_steps"]
+                ),
+                "field_age_summary": summarize_field_ages(
+                    current_status["host_field_age_steps"],
+                    current_status["host_unobserved_fields"],
+                    sorted(memory.host_record_keys),
+                ),
             })
 
             features = torch.as_tensor(
@@ -493,6 +534,20 @@ def audit_one_seed(
             "final_host_age_summary": summarize_host_ages(
                 status["host_age_steps"]
             ),
+            "final_field_age_summary": summarize_field_ages(
+                status["host_field_age_steps"],
+                status["host_unobserved_fields"],
+                sorted(runner.observation_memory.host_record_keys),
+            ),
+            "final_unobserved_field_counts": {
+                field_name: sum(
+                    field_name in fields
+                    for fields in status["host_unobserved_fields"].values()
+                )
+                for field_name in sorted(
+                    runner.observation_memory.host_record_keys
+                )
+            },
             "freshness_by_observation_step": (
                 metrics["freshness_by_observation_step"]
             ),
@@ -588,6 +643,8 @@ def main():
                 "age_11_plus": "11+",
             },
             "freshness_thresholds_are_descriptive_only": True,
+            "field_level_freshness_diagnostic_only": True,
+            "unobserved_fields_are_not_assigned_age_zero": True,
             "ttl_enforced": False,
             "freshness_changes_policy_actions": False,
             "deterministic_actions": True,
@@ -600,7 +657,9 @@ def main():
             "This is an observation-memory behavior audit using a legacy "
             "episode-20 checkpoint only to drive deterministic actions. "
             "It is not a corrected-policy performance evaluation. Host-age "
-            "bands are descriptive only; no host TTL, deletion, action "
+            "bands and field-level ages are descriptive only; fields that "
+            "have never been observed are reported separately rather than "
+            "assigned age zero. No host TTL, deletion, action "
             "restriction, or model-input change is applied."
         ),
     }
