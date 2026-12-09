@@ -1,0 +1,357 @@
+ 515            RESUME                   0
+
+ 517            LOAD_FAST                0 (self)
+                LOAD_ATTR                1 (reset_buffers + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 519            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (cyborg)
+                LOAD_ATTR                5 (reset + NULL|self)
+                LOAD_FAST                1 (seed)
+                LOAD_CONST               1 (('seed',))
+                CALL_KW                  1
+                POP_TOP
+
+ 523            LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (AGENT_NAMES)
+                GET_ITER
+
+ 521            LOAD_FAST_AND_CLEAR      2 (agent)
+                SWAP                     2
+        L1:     BUILD_MAP                0
+                SWAP                     2
+
+ 523            GET_ITER
+        L2:     FOR_ITER                20 (to L3)
+                STORE_FAST               2 (agent)
+
+ 522            LOAD_FAST_LOAD_FAST     32 (agent, self)
+                LOAD_ATTR                9 (get_agent_observation + NULL|self)
+                LOAD_FAST                2 (agent)
+                CALL                     1
+                MAP_ADD                  2
+                JUMP_BACKWARD           22 (to L2)
+
+ 523    L3:     END_FOR
+                POP_TOP
+
+ 521    L4:     STORE_FAST               3 (observations)
+                STORE_FAST               2 (agent)
+
+ 526            LOAD_CONST               2 (0.0)
+                STORE_FAST               4 (episode_reward)
+
+ 527            LOAD_CONST               3 (0)
+                STORE_FAST               5 (episode_steps)
+
+ 528            LOAD_CONST               4 (False)
+                STORE_FAST               6 (episode_done)
+
+ 529            LOAD_CONST               4 (False)
+                STORE_FAST               7 (truncated)
+
+ 531            LOAD_GLOBAL             11 (range + NULL)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               12 (max_steps)
+                CALL                     1
+                GET_ITER
+        L5:     EXTENDED_ARG             1
+                FOR_ITER               323 (to L14)
+                STORE_FAST               8 (step)
+
+ 533            LOAD_FAST                0 (self)
+                LOAD_ATTR               15 (get_global_state + NULL|self)
+                LOAD_FAST                3 (observations)
+                CALL                     1
+                STORE_FAST               9 (global_state)
+
+ 535            LOAD_FAST                0 (self)
+                LOAD_ATTR               17 (select_actions + NULL|self)
+                LOAD_FAST                3 (observations)
+                CALL                     1
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  171 (actions, selected)
+
+ 542            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (cyborg)
+                LOAD_ATTR               19 (parallel_step + NULL|self)
+                LOAD_FAST               10 (actions)
+                CALL                     1
+
+ 537            UNPACK_SEQUENCE          4
+
+ 538            STORE_FAST              12 (next_observations_raw)
+
+ 539            STORE_FAST              13 (rewards)
+
+ 540            STORE_FAST              14 (dones)
+
+ 541            STORE_FAST              15 (infos)
+
+ 544            LOAD_FAST                0 (self)
+                LOAD_ATTR               21 (extract_team_reward + NULL|self)
+                LOAD_FAST               13 (rewards)
+                CALL                     1
+                STORE_FAST              16 (team_reward)
+
+ 546            LOAD_FAST                4 (episode_reward)
+                LOAD_FAST               16 (team_reward)
+                BINARY_OP               13 (+=)
+                STORE_FAST               4 (episode_reward)
+
+ 548            LOAD_FAST                0 (self)
+                LOAD_ATTR               23 (check_episode_done + NULL|self)
+                LOAD_FAST               14 (dones)
+                CALL                     1
+                STORE_FAST               6 (episode_done)
+
+ 551            LOAD_FAST_LOAD_FAST    128 (step, self)
+                LOAD_ATTR               12 (max_steps)
+                LOAD_CONST               5 (1)
+                BINARY_OP               10 (-)
+                COMPARE_OP              72 (==)
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        7 (to L6)
+                POP_TOP
+
+ 552            LOAD_FAST                6 (episode_done)
+                TO_BOOL
+                UNARY_NOT
+
+ 550    L6:     STORE_FAST               7 (truncated)
+
+ 557            LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (AGENT_NAMES)
+                GET_ITER
+
+ 555            LOAD_FAST_AND_CLEAR      2 (agent)
+                SWAP                     2
+        L7:     BUILD_MAP                0
+                SWAP                     2
+
+ 557            GET_ITER
+        L8:     FOR_ITER                20 (to L9)
+                STORE_FAST               2 (agent)
+
+ 556            LOAD_FAST_LOAD_FAST     32 (agent, self)
+                LOAD_ATTR                9 (get_agent_observation + NULL|self)
+                LOAD_FAST                2 (agent)
+                CALL                     1
+                MAP_ADD                  2
+                JUMP_BACKWARD           22 (to L8)
+
+ 557    L9:     END_FOR
+                POP_TOP
+
+ 555   L10:     STORE_FAST              17 (next_observations)
+                STORE_FAST               2 (agent)
+
+ 560            LOAD_FAST                0 (self)
+                LOAD_ATTR               15 (get_global_state + NULL|self)
+
+ 561            LOAD_FAST               17 (next_observations)
+
+ 560            CALL                     1
+                STORE_FAST              18 (next_global_state)
+
+ 564            LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (AGENT_NAMES)
+                GET_ITER
+       L11:     FOR_ITER                82 (to L12)
+                STORE_FAST              19 (agent_name)
+
+ 566            LOAD_FAST               11 (selected)
+                LOAD_FAST               19 (agent_name)
+                BINARY_SUBSCR
+                STORE_FAST              20 (selected_action)
+
+ 568            LOAD_FAST                0 (self)
+                LOAD_ATTR               24 (buffers)
+                LOAD_FAST               19 (agent_name)
+                BINARY_SUBSCR
+                LOAD_ATTR               27 (add + NULL|self)
+
+ 569            LOAD_FAST                3 (observations)
+                LOAD_FAST               19 (agent_name)
+                BINARY_SUBSCR
+
+ 570            LOAD_FAST                9 (global_state)
+
+ 571            LOAD_FAST               20 (selected_action)
+                LOAD_CONST               6 ('action')
+                BINARY_SUBSCR
+
+ 572            LOAD_FAST               20 (selected_action)
+                LOAD_CONST               7 ('log_prob')
+                BINARY_SUBSCR
+
+ 573            LOAD_FAST               16 (team_reward)
+
+ 574            LOAD_FAST                6 (episode_done)
+
+ 575            LOAD_FAST               20 (selected_action)
+                LOAD_CONST               8 ('action_mask')
+                BINARY_SUBSCR
+
+ 568            LOAD_CONST               9 (('observation', 'global_state', 'action', 'log_prob', 'reward', 'done', 'action_mask'))
+                CALL_KW                  7
+                POP_TOP
+
+ 578            LOAD_FAST                0 (self)
+                LOAD_ATTR               29 (store_experience + NULL|self)
+
+ 579            LOAD_FAST               19 (agent_name)
+
+ 580            LOAD_FAST                3 (observations)
+                LOAD_FAST               19 (agent_name)
+                BINARY_SUBSCR
+
+ 581            LOAD_FAST                9 (global_state)
+
+ 582            LOAD_FAST               20 (selected_action)
+
+ 583            LOAD_FAST               16 (team_reward)
+
+ 584            LOAD_FAST               17 (next_observations)
+                LOAD_FAST               19 (agent_name)
+                BINARY_SUBSCR
+
+ 585            LOAD_FAST               18 (next_global_state)
+
+ 586            LOAD_FAST                6 (episode_done)
+
+ 578            LOAD_CONST              10 (('agent_name', 'observation', 'global_state', 'selected_action', 'reward', 'next_observation', 'next_global_state', 'done'))
+                CALL_KW                  8
+                POP_TOP
+                JUMP_BACKWARD           84 (to L11)
+
+ 564   L12:     END_FOR
+                POP_TOP
+
+ 589            LOAD_FAST               17 (next_observations)
+                STORE_FAST               3 (observations)
+
+ 591            LOAD_FAST                5 (episode_steps)
+                LOAD_CONST               5 (1)
+                BINARY_OP               13 (+=)
+                STORE_FAST               5 (episode_steps)
+
+ 593            LOAD_FAST                6 (episode_done)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        10 (to L13)
+                LOAD_FAST                7 (truncated)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L13)
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          324 (to L5)
+
+ 594   L13:     POP_TOP
+                JUMP_FORWARD             2 (to L15)
+
+ 531   L14:     END_FOR
+                POP_TOP
+
+ 596   L15:     LOAD_CONST               0 (None)
+                STORE_FAST              18 (next_global_state)
+
+ 598            LOAD_FAST                7 (truncated)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       17 (to L16)
+
+ 600            LOAD_FAST                0 (self)
+                LOAD_ATTR               15 (get_global_state + NULL|self)
+
+ 601            LOAD_FAST                3 (observations)
+
+ 600            CALL                     1
+                STORE_FAST              18 (next_global_state)
+
+ 605   L16:     LOAD_FAST                0 (self)
+                LOAD_ATTR               30 (trainer)
+                LOAD_ATTR               33 (update + NULL|self)
+
+ 606            LOAD_FAST                0 (self)
+                LOAD_ATTR               24 (buffers)
+
+ 607            LOAD_FAST               18 (next_global_state)
+
+ 605            LOAD_CONST              11 (('next_global_state',))
+                CALL_KW                  2
+                STORE_FAST              21 (training_metrics)
+
+ 611            LOAD_FAST                0 (self)
+                LOAD_ATTR               35 (detect_episode_drift + NULL|self)
+
+ 612            LOAD_FAST                4 (episode_reward)
+
+ 613            LOAD_FAST                5 (episode_steps)
+
+ 611            LOAD_CONST              12 (('episode_reward', 'episode_steps'))
+                CALL_KW                  2
+                STORE_FAST              22 (drift_result)
+
+ 617            LOAD_FAST                0 (self)
+                LOAD_ATTR               37 (process_drift_event + NULL|self)
+
+ 618            LOAD_FAST               22 (drift_result)
+
+ 617            CALL                     1
+                STORE_FAST              23 (adaptation_result)
+
+ 621            LOAD_CONST               0 (None)
+                STORE_FAST              24 (replay_statistics)
+
+ 623            LOAD_FAST                0 (self)
+                LOAD_ATTR               38 (continual_learning_manager)
+                POP_JUMP_IF_NONE        26 (to L17)
+
+ 626            LOAD_FAST                0 (self)
+                LOAD_ATTR               38 (continual_learning_manager)
+
+ 627            LOAD_ATTR               41 (get_replay_statistics + NULL|self)
+                CALL                     0
+
+ 625            STORE_FAST              24 (replay_statistics)
+
+ 631   L17:     LOAD_FAST                4 (episode_reward)
+
+ 632            LOAD_FAST                5 (episode_steps)
+
+ 633            LOAD_FAST                6 (episode_done)
+
+ 634            LOAD_FAST                7 (truncated)
+
+ 637            LOAD_FAST               22 (drift_result)
+                LOAD_CONST              13 ('observed_value')
+                BINARY_SUBSCR
+
+ 640            LOAD_FAST               21 (training_metrics)
+
+ 642            LOAD_FAST               22 (drift_result)
+
+ 644            LOAD_FAST               23 (adaptation_result)
+
+ 646            LOAD_FAST               24 (replay_statistics)
+
+ 630            LOAD_CONST              14 (('episode_reward', 'episode_steps', 'episode_done', 'truncated', 'average_team_reward_per_step', 'training_metrics', 'drift_detection', 'adaptation', 'replay_statistics'))
+                BUILD_CONST_KEY_MAP      9
+                RETURN_VALUE
+
+  --   L18:     SWAP                     2
+                POP_TOP
+
+ 521            SWAP                     2
+                STORE_FAST               2 (agent)
+                RERAISE                  0
+
+  --   L19:     SWAP                     2
+                POP_TOP
+
+ 555            SWAP                     2
+                STORE_FAST               2 (agent)
+                RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L18 [2]
+  L7 to L10 -> L19 [3]

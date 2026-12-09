@@ -1,0 +1,3 @@
+simulation_step,blue_agent,event_type,severity,description,hostname,remote_ip,remote_port,local_port,pid,alert_timestamp
+25,blue_agent_4,REPEATED_CONNECTION,LOW,Repeated observations of the same remote endpoint were detected.,admin_network_subnet_user_host_6,10.0.211.139,59640,22,,2026-12-02T17:02:48.604719+00:00
+25,blue_agent_4,SUSPICIOUS_REMOTE_PORT,MEDIUM,Connection observed on a configured suspicious remote port.,admin_network_subnet_user_host_6,10.0.211.139,4444,59640,7953,2026-12-02T17:02:48.604764+00:00

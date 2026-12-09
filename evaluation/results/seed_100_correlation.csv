@@ -1,0 +1,1 @@
+simulation_step,blue_agent,alert_event_type,alert_severity,alert_hostname,alert_remote_ip,association_status,association_basis,matched_red_actions,matched_red_agents,matched_red_outcomes,matched_record_count,confirmed_attack_detection

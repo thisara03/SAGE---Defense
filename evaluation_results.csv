@@ -1,0 +1,6 @@
+evaluation_seed,episode_reward,episode_steps,episode_done,truncated,average_team_reward_per_step,action_counts
+100,-79.0,99,True,False,-0.797979797979798,"{""SLEEP"": 0, ""ANALYSE"": 396, ""REMOVE"": 0, ""RESTORE"": 0, ""DEPLOY_DECOY"": 0, ""BLOCK_TRAFFIC"": 0, ""ALLOW_TRAFFIC"": 0, ""MONITOR"": 99}"
+101,-124.0,99,True,False,-1.2525252525252526,"{""SLEEP"": 0, ""ANALYSE"": 396, ""REMOVE"": 0, ""RESTORE"": 0, ""DEPLOY_DECOY"": 0, ""BLOCK_TRAFFIC"": 0, ""ALLOW_TRAFFIC"": 0, ""MONITOR"": 99}"
+102,-84.0,99,True,False,-0.8484848484848485,"{""SLEEP"": 0, ""ANALYSE"": 396, ""REMOVE"": 0, ""RESTORE"": 0, ""DEPLOY_DECOY"": 0, ""BLOCK_TRAFFIC"": 0, ""ALLOW_TRAFFIC"": 0, ""MONITOR"": 99}"
+103,-121.0,99,True,False,-1.2222222222222223,"{""SLEEP"": 0, ""ANALYSE"": 396, ""REMOVE"": 0, ""RESTORE"": 0, ""DEPLOY_DECOY"": 0, ""BLOCK_TRAFFIC"": 0, ""ALLOW_TRAFFIC"": 0, ""MONITOR"": 99}"
+104,-62.0,99,True,False,-0.6262626262626263,"{""SLEEP"": 0, ""ANALYSE"": 396, ""REMOVE"": 0, ""RESTORE"": 0, ""DEPLOY_DECOY"": 0, ""BLOCK_TRAFFIC"": 0, ""ALLOW_TRAFFIC"": 0, ""MONITOR"": 99}"

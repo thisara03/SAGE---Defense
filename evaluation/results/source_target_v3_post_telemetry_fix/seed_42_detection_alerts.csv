@@ -1,0 +1,9 @@
+simulation_step,blue_agent,event_type,severity,description,hostname,remote_ip,remote_port,local_port,pid,alert_timestamp
+21,blue_agent_0,REPEATED_CONNECTION,LOW,Repeated observations of the same remote endpoint were detected.,restricted_zone_a_subnet_user_host_6,10.0.22.95,52511,22,,2026-12-02T17:02:45.396531+00:00
+21,blue_agent_0,SUSPICIOUS_REMOTE_PORT,MEDIUM,Connection observed on a configured suspicious remote port.,restricted_zone_a_subnet_user_host_6,10.0.22.95,4444,52511,2459,2026-12-02T17:02:45.396582+00:00
+24,blue_agent_2,REPEATED_CONNECTION,LOW,Repeated observations of the same remote endpoint were detected.,restricted_zone_b_subnet_server_host_2,10.0.167.226,56025,22,,2026-12-02T17:02:45.460326+00:00
+24,blue_agent_2,SUSPICIOUS_REMOTE_PORT,MEDIUM,Connection observed on a configured suspicious remote port.,restricted_zone_b_subnet_server_host_2,10.0.167.226,4444,56025,8790,2026-12-02T17:02:45.460370+00:00
+27,blue_agent_3,REPEATED_CONNECTION,LOW,Repeated observations of the same remote endpoint were detected.,operational_zone_b_subnet_user_host_7,10.0.112.152,57938,22,,2026-12-02T17:02:45.518806+00:00
+27,blue_agent_3,SUSPICIOUS_REMOTE_PORT,MEDIUM,Connection observed on a configured suspicious remote port.,operational_zone_b_subnet_user_host_7,10.0.112.152,4444,57938,9869,2026-12-02T17:02:45.518850+00:00
+29,blue_agent_0,REPEATED_CONNECTION,LOW,Repeated observations of the same remote endpoint were detected.,restricted_zone_a_subnet_server_host_0,10.0.22.95,52685,22,,2026-12-02T17:02:45.559825+00:00
+29,blue_agent_0,SUSPICIOUS_REMOTE_PORT,MEDIUM,Connection observed on a configured suspicious remote port.,restricted_zone_a_subnet_server_host_0,10.0.22.95,4444,52685,6044,2026-12-02T17:02:45.559870+00:00

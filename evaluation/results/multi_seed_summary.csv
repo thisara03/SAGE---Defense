@@ -1,0 +1,7 @@
+seed,simulation_steps,ground_truth_records,detection_alerts,same_step_host_associations,same_step_subnet_associations,unmatched_alerts,confirmed_attack_detections,attack_detection_status
+42,29,46,4,4,0,0,0,NOT_ESTABLISHED
+100,29,34,0,0,0,0,0,NOT_ESTABLISHED
+101,29,22,0,0,0,0,0,NOT_ESTABLISHED
+102,29,39,1,1,0,0,0,NOT_ESTABLISHED
+103,29,56,2,2,0,0,0,NOT_ESTABLISHED
+104,29,50,2,2,0,0,0,NOT_ESTABLISHED

@@ -1,0 +1,2 @@
+simulation_step,blue_agent,event_type,severity,description,hostname,remote_ip,remote_port,local_port,pid,alert_timestamp
+25,blue_agent_2,SUSPICIOUS_REMOTE_PORT,MEDIUM,Connection observed on a configured suspicious remote port.,restricted_zone_b_subnet_server_host_0,10.0.20.253,4444,59928,8125,2026-12-02T17:02:46.488469+00:00

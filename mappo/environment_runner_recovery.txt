@@ -1,0 +1,1648 @@
+ 12           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('CAGE4MAPPOEnvironmentRunner')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (12)
+              STORE_NAME               3 (__firstlineno__)
+
+ 14           BUILD_LIST               0
+              LOAD_CONST               2 (('blue_agent_0', 'blue_agent_1', 'blue_agent_2', 'blue_agent_3', 'blue_agent_4'))
+              LIST_EXTEND              1
+              STORE_NAME               4 (AGENT_NAMES)
+
+ 22           BUILD_LIST               0
+              LOAD_CONST               3 (('SLEEP', 'ANALYSE', 'REMOVE', 'RESTORE', 'DEPLOY_DECOY', 'BLOCK_TRAFFIC', 'ALLOW_TRAFFIC', 'MONITOR'))
+              LIST_EXTEND              1
+              STORE_NAME               5 (ACTION_NAMES)
+
+ 33           BUILD_SET                0
+              LOAD_CONST               4 (frozenset({'ANALYSE', 'SLEEP', 'MONITOR'}))
+              SET_UPDATE               1
+              STORE_NAME               6 (INITIAL_ACTIONS)
+
+ 44           NOP
+
+ 45           NOP
+
+ 46           NOP
+
+ 47           NOP
+
+ 39           LOAD_CONST              21 ((100, 'cpu', None, None))
+              LOAD_CONST               6 (<code object __init__ at 0x00000223A5E14120, file ".\mappo\environment_runner.py", line 39>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               7 (__init__)
+
+ 81           LOAD_CONST               7 (<code object reset_buffers at 0x00000223A5F30750, file ".\mappo\environment_runner.py", line 81>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (reset_buffers)
+
+ 90           LOAD_CONST               8 (<code object get_agent_observation at 0x00000223A5A5E250, file ".\mappo\environment_runner.py", line 90>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (get_agent_observation)
+
+104           LOAD_CONST               9 (<code object get_global_state at 0x00000223A5ED8DF0, file ".\mappo\environment_runner.py", line 104>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (get_global_state)
+
+118           LOAD_CONST              10 (<code object get_valid_actions at 0x00000223A5FBF8C0, file ".\mappo\environment_runner.py", line 118>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (get_valid_actions)
+
+164           LOAD_CONST              11 (<code object select_actions at 0x00000223A5E78AC0, file ".\mappo\environment_runner.py", line 164>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (select_actions)
+
+211           LOAD_NAME               13 (staticmethod)
+
+212           LOAD_CONST              12 (<code object extract_team_reward at 0x00000223A5E796C0, file ".\mappo\environment_runner.py", line 211>)
+              MAKE_FUNCTION
+
+211           CALL                     0
+
+212           STORE_NAME              14 (extract_team_reward)
+
+252           LOAD_CONST              13 (<code object check_episode_done at 0x00000223A5A8F670, file ".\mappo\environment_runner.py", line 252>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (check_episode_done)
+
+272           LOAD_NAME               13 (staticmethod)
+
+273           LOAD_CONST              14 (<code object tensor_to_numpy at 0x00000223A5ED8F30, file ".\mappo\environment_runner.py", line 272>)
+              MAKE_FUNCTION
+
+272           CALL                     0
+
+273           STORE_NAME              16 (tensor_to_numpy)
+
+286           LOAD_CONST              15 (<code object store_experience at 0x00000223A5E754A0, file ".\mappo\environment_runner.py", line 286>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (store_experience)
+
+349           NOP
+
+350           NOP
+
+347           LOAD_CONST              22 ((32, 0.01))
+              LOAD_CONST              16 (<code object run_historical_rehearsal at 0x00000223A5E6C2C0, file ".\mappo\environment_runner.py", line 347>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              18 (run_historical_rehearsal)
+
+428           LOAD_CONST              17 (<code object detect_episode_drift at 0x00000223A5EB7B90, file ".\mappo\environment_runner.py", line 428>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (detect_episode_drift)
+
+456           LOAD_CONST              18 (<code object process_drift_event at 0x00000223A5EEC7B0, file ".\mappo\environment_runner.py", line 456>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (process_drift_event)
+
+515           LOAD_CONST              23 ((None,))
+              LOAD_CONST              19 (<code object run_episode at 0x00000223A5E6BC70, file ".\mappo\environment_runner.py", line 515>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              21 (run_episode)
+              LOAD_CONST              20 (('action_decoder', 'actors', 'buffers', 'continual_learning_manager', 'cyborg', 'device', 'drift_detector', 'drift_stream_id', 'max_steps', 'observation_adapter', 'trainer'))
+              STORE_NAME              22 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x00000223A5E14120, file ".\mappo\environment_runner.py", line 39>:
+  39           RESUME                   0
+
+  50           LOAD_FAST_LOAD_FAST     16 (cyborg, self)
+               STORE_ATTR               0 (cyborg)
+
+  51           LOAD_FAST_LOAD_FAST     32 (actors, self)
+               STORE_ATTR               1 (actors)
+
+  52           LOAD_FAST_LOAD_FAST     48 (trainer, self)
+               STORE_ATTR               2 (trainer)
+
+  54           LOAD_FAST_LOAD_FAST     64 (max_steps, self)
+               STORE_ATTR               3 (max_steps)
+
+  55           LOAD_GLOBAL              8 (torch)
+               LOAD_ATTR               10 (device)
+               PUSH_NULL
+               LOAD_FAST                5 (device)
+               CALL                     1
+               LOAD_FAST                0 (self)
+               STORE_ATTR               5 (device)
+
+  58           LOAD_FAST                6 (continual_learning_manager)
+
+  57           LOAD_FAST                0 (self)
+               STORE_ATTR               6 (continual_learning_manager)
+
+  63           LOAD_FAST                7 (drift_detector)
+               POP_JUMP_IF_NONE         2 (to L1)
+
+  62           LOAD_FAST                7 (drift_detector)
+               JUMP_FORWARD             9 (to L2)
+
+  64   L1:     LOAD_GLOBAL             15 (ConceptDriftDetector + NULL)
+               CALL                     0
+
+  61   L2:     LOAD_FAST                0 (self)
+               STORE_ATTR               8 (drift_detector)
+
+  67           LOAD_GLOBAL             19 (ObservationAdapter + NULL)
+               CALL                     0
+               LOAD_FAST                0 (self)
+               STORE_ATTR              10 (observation_adapter)
+
+  68           LOAD_GLOBAL             23 (ActionDecoder + NULL)
+               CALL                     0
+               LOAD_FAST                0 (self)
+               STORE_ATTR              12 (action_decoder)
+
+  72           LOAD_FAST                0 (self)
+               LOAD_ATTR               26 (AGENT_NAMES)
+               GET_ITER
+
+  70           LOAD_FAST_AND_CLEAR      8 (agent)
+               SWAP                     2
+       L3:     BUILD_MAP                0
+               SWAP                     2
+
+  72           GET_ITER
+       L4:     FOR_ITER                14 (to L5)
+               STORE_FAST               8 (agent)
+
+  71           LOAD_FAST                8 (agent)
+               LOAD_GLOBAL             29 (RolloutBuffer + NULL)
+               CALL                     0
+               MAP_ADD                  2
+               JUMP_BACKWARD           16 (to L4)
+
+  72   L5:     END_FOR
+               POP_TOP
+
+  70   L6:     SWAP                     2
+               STORE_FAST               8 (agent)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              15 (buffers)
+
+  75           LOAD_CONST               1 ('blue_team_episode_reward')
+               LOAD_FAST                0 (self)
+               STORE_ATTR              16 (drift_stream_id)
+               RETURN_CONST             0 (None)
+
+  --   L7:     SWAP                     2
+               POP_TOP
+
+  70           SWAP                     2
+               STORE_FAST               8 (agent)
+               RERAISE                  0
+ExceptionTable:
+  L3 to L6 -> L7 [2]
+
+Disassembly of <code object reset_buffers at 0x00000223A5F30750, file ".\mappo\environment_runner.py", line 81>:
+ 81           RESUME                   0
+
+ 83           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (buffers)
+              LOAD_ATTR                3 (values + NULL|self)
+              CALL                     0
+              GET_ITER
+      L1:     FOR_ITER                19 (to L2)
+              STORE_FAST               1 (buffer)
+
+ 84           LOAD_FAST                1 (buffer)
+              LOAD_ATTR                5 (clear + NULL|self)
+              CALL                     0
+              POP_TOP
+              JUMP_BACKWARD           21 (to L1)
+
+ 83   L2:     END_FOR
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object get_agent_observation at 0x00000223A5A5E250, file ".\mappo\environment_runner.py", line 90>:
+ 90           RESUME                   0
+
+ 92           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (cyborg)
+              LOAD_ATTR                3 (get_observation + NULL|self)
+              LOAD_FAST                1 (agent_name)
+              CALL                     1
+              STORE_FAST               2 (observation)
+
+ 94           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (observation_adapter)
+              LOAD_ATTR                7 (extract_features + NULL|self)
+
+ 95           LOAD_FAST                2 (observation)
+
+ 94           CALL                     1
+              STORE_FAST               3 (features)
+
+ 98           LOAD_GLOBAL              8 (torch)
+              LOAD_ATTR               10 (as_tensor)
+              PUSH_NULL
+
+ 99           LOAD_FAST                3 (features)
+
+100           LOAD_GLOBAL              8 (torch)
+              LOAD_ATTR               12 (float32)
+
+101           LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (device)
+
+ 98           LOAD_CONST               1 (('dtype', 'device'))
+              CALL_KW                  3
+              RETURN_VALUE
+
+Disassembly of <code object get_global_state at 0x00000223A5ED8DF0, file ".\mappo\environment_runner.py", line 104>:
+ 104           RESUME                   0
+
+ 106           LOAD_GLOBAL              0 (torch)
+               LOAD_ATTR                2 (cat)
+               PUSH_NULL
+
+ 109           LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (AGENT_NAMES)
+               GET_ITER
+
+ 107           LOAD_FAST_AND_CLEAR      2 (agent)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+
+ 109           GET_ITER
+       L2:     FOR_ITER                 7 (to L3)
+               STORE_FAST               2 (agent)
+
+ 108           LOAD_FAST_LOAD_FAST     18 (observations, agent)
+               BINARY_SUBSCR
+               LIST_APPEND              2
+               JUMP_BACKWARD            9 (to L2)
+
+ 109   L3:     END_FOR
+               POP_TOP
+
+ 107   L4:     SWAP                     2
+               STORE_FAST               2 (agent)
+
+ 111           LOAD_CONST               1 (0)
+
+ 106           LOAD_CONST               2 (('dim',))
+               CALL_KW                  2
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+ 107           SWAP                     2
+               STORE_FAST               2 (agent)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [4]
+
+Disassembly of <code object get_valid_actions at 0x00000223A5FBF8C0, file ".\mappo\environment_runner.py", line 118>:
+118           RESUME                   0
+
+120           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (cyborg)
+              LOAD_ATTR                3 (get_action_space + NULL|self)
+              LOAD_FAST                1 (agent_name)
+              CALL                     1
+              STORE_FAST               2 (action_space)
+
+121           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (cyborg)
+              LOAD_ATTR                5 (get_observation + NULL|self)
+              LOAD_FAST                1 (agent_name)
+              CALL                     1
+              STORE_FAST               3 (observation)
+
+123           BUILD_MAP                0
+              STORE_FAST               4 (valid_actions)
+
+124           BUILD_LIST               0
+              STORE_FAST               5 (mask)
+
+126           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (ACTION_NAMES)
+              GET_ITER
+      L1:     FOR_ITER               102 (to L4)
+              STORE_FAST               6 (action_name)
+
+128           LOAD_FAST_LOAD_FAST     96 (action_name, self)
+              LOAD_ATTR                8 (INITIAL_ACTIONS)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       19 (to L2)
+
+129           LOAD_FAST                5 (mask)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_CONST               1 (False)
+              CALL                     1
+              POP_TOP
+
+130           JUMP_BACKWARD           37 (to L1)
+
+133   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (action_decoder)
+              LOAD_ATTR               15 (decode + NULL|self)
+
+134           LOAD_FAST                6 (action_name)
+
+135           LOAD_FAST                3 (observation)
+
+136           LOAD_FAST                2 (action_space)
+
+133           CALL                     3
+
+132           UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  120 (action_object, executed_name)
+
+140           LOAD_FAST_LOAD_FAST    134 (executed_name, action_name)
+              COMPARE_OP              72 (==)
+              STORE_FAST               9 (is_valid)
+
+142           LOAD_FAST                5 (mask)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_FAST                9 (is_valid)
+              CALL                     1
+              POP_TOP
+
+144           LOAD_FAST                9 (is_valid)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L3)
+              JUMP_BACKWARD           98 (to L1)
+
+145   L3:     LOAD_FAST_LOAD_FAST    116 (action_object, valid_actions)
+              LOAD_FAST                6 (action_name)
+              STORE_SUBSCR
+              JUMP_BACKWARD          104 (to L1)
+
+126   L4:     END_FOR
+              POP_TOP
+
+147           LOAD_FAST                5 (mask)
+              LOAD_CONST               2 (0)
+              BINARY_SUBSCR
+              TO_BOOL
+              POP_JUMP_IF_TRUE        14 (to L5)
+
+148           LOAD_GLOBAL             17 (RuntimeError + NULL)
+
+149           LOAD_CONST               3 ('SLEEP is unavailable for ')
+              LOAD_FAST                1 (agent_name)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+
+148           CALL                     1
+              RAISE_VARARGS            1
+
+152   L5:     LOAD_GLOBAL             18 (torch)
+              LOAD_ATTR               20 (tensor)
+              PUSH_NULL
+
+153           LOAD_FAST                5 (mask)
+
+154           LOAD_GLOBAL             18 (torch)
+              LOAD_ATTR               22 (bool)
+
+155           LOAD_FAST                0 (self)
+              LOAD_ATTR               24 (device)
+
+152           LOAD_CONST               4 (('dtype', 'device'))
+              CALL_KW                  3
+              STORE_FAST              10 (action_mask)
+
+158           LOAD_FAST_LOAD_FAST    164 (action_mask, valid_actions)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object select_actions at 0x00000223A5E78AC0, file ".\mappo\environment_runner.py", line 164>:
+ 164            RESUME                   0
+
+ 166            BUILD_MAP                0
+                STORE_FAST               2 (actions)
+
+ 167            BUILD_MAP                0
+                STORE_FAST               3 (selected_indices)
+
+ 169            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (AGENT_NAMES)
+                GET_ITER
+        L1:     EXTENDED_ARG             1
+                FOR_ITER               284 (to L6)
+                STORE_FAST               4 (agent_name)
+
+ 171            LOAD_FAST_LOAD_FAST     20 (observations, agent_name)
+                BINARY_SUBSCR
+                STORE_FAST               5 (observation)
+
+ 174            LOAD_FAST                0 (self)
+                LOAD_ATTR                3 (get_valid_actions + NULL|self)
+                LOAD_FAST                4 (agent_name)
+                CALL                     1
+
+ 173            UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  103 (action_mask, valid_actions)
+
+ 177            LOAD_GLOBAL              4 (torch)
+                LOAD_ATTR                6 (no_grad)
+                PUSH_NULL
+                CALL                     0
+                BEFORE_WITH
+        L2:     POP_TOP
+
+ 180            LOAD_FAST                0 (self)
+                LOAD_ATTR                8 (actors)
+                LOAD_FAST                4 (agent_name)
+                BINARY_SUBSCR
+                LOAD_ATTR               11 (get_action + NULL|self)
+
+ 181            LOAD_FAST                5 (observation)
+                LOAD_ATTR               13 (unsqueeze + NULL|self)
+                LOAD_CONST               1 (0)
+                CALL                     1
+
+ 182            LOAD_FAST                6 (action_mask)
+                LOAD_ATTR               13 (unsqueeze + NULL|self)
+                LOAD_CONST               1 (0)
+                CALL                     1
+
+ 180            CALL                     2
+
+ 179            UNPACK_SEQUENCE          3
+                STORE_FAST_STORE_FAST  137 (action, log_prob)
+                STORE_FAST              10 (action_probs)
+
+ 177    L3:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+
+ 186    L4:     LOAD_GLOBAL             15 (int + NULL)
+                LOAD_FAST_CHECK          8 (action)
+                LOAD_ATTR               17 (item + NULL|self)
+                CALL                     0
+                CALL                     1
+                STORE_FAST              11 (action_index)
+
+ 188            LOAD_FAST                0 (self)
+                LOAD_ATTR               18 (ACTION_NAMES)
+                LOAD_FAST               11 (action_index)
+                BINARY_SUBSCR
+                STORE_FAST              12 (action_name)
+
+ 190            LOAD_FAST_LOAD_FAST    199 (action_name, valid_actions)
+                CONTAINS_OP              1
+                POP_JUMP_IF_FALSE       17 (to L5)
+
+ 191            LOAD_GLOBAL             21 (RuntimeError + NULL)
+
+ 192            LOAD_CONST               2 ('Selected action ')
+                LOAD_FAST               12 (action_name)
+                FORMAT_SIMPLE
+                LOAD_CONST               3 (' was not validated for ')
+
+ 193            LOAD_FAST                4 (agent_name)
+                FORMAT_SIMPLE
+
+ 192            BUILD_STRING             4
+
+ 191            CALL                     1
+                RAISE_VARARGS            1
+
+ 196    L5:     LOAD_FAST_LOAD_FAST    124 (valid_actions, action_name)
+                BINARY_SUBSCR
+                LOAD_FAST_LOAD_FAST     36 (actions, agent_name)
+                STORE_SUBSCR
+
+ 199            LOAD_FAST               11 (action_index)
+
+ 200            LOAD_FAST_CHECK          9 (log_prob)
+                LOAD_ATTR               23 (squeeze + NULL|self)
+                LOAD_CONST               1 (0)
+                CALL                     1
+                LOAD_ATTR               25 (detach + NULL|self)
+                CALL                     0
+
+ 201            LOAD_FAST                6 (action_mask)
+                LOAD_ATTR               25 (detach + NULL|self)
+                CALL                     0
+                LOAD_ATTR               27 (clone + NULL|self)
+                CALL                     0
+
+ 202            LOAD_FAST_CHECK         10 (action_probs)
+                LOAD_ATTR               23 (squeeze + NULL|self)
+                LOAD_CONST               1 (0)
+                CALL                     1
+                LOAD_ATTR               25 (detach + NULL|self)
+                CALL                     0
+
+ 198            LOAD_CONST               4 (('action', 'log_prob', 'action_mask', 'action_probs'))
+                BUILD_CONST_KEY_MAP      4
+                LOAD_FAST_LOAD_FAST     52 (selected_indices, agent_name)
+                STORE_SUBSCR
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          287 (to L1)
+
+ 169    L6:     END_FOR
+                POP_TOP
+
+ 205            LOAD_FAST_LOAD_FAST     35 (actions, selected_indices)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+ 177    L7:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L8)
+                RERAISE                  2
+        L8:     POP_TOP
+        L9:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 185 (to L4)
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L7 [2] lasti
+  L7 to L9 -> L10 [4] lasti
+
+Disassembly of <code object extract_team_reward at 0x00000223A5E796C0, file ".\mappo\environment_runner.py", line 211>:
+211           RESUME                   0
+
+214           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                0 (rewards)
+              LOAD_GLOBAL              2 (int)
+              LOAD_GLOBAL              4 (float)
+              LOAD_GLOBAL              6 (np)
+              LOAD_ATTR                8 (number)
+              BUILD_TUPLE              3
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+215           LOAD_GLOBAL              5 (float + NULL)
+              LOAD_FAST                0 (rewards)
+              CALL                     1
+              RETURN_VALUE
+
+217   L1:     LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                0 (rewards)
+              LOAD_GLOBAL             10 (dict)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        23 (to L2)
+
+218           LOAD_GLOBAL             13 (TypeError + NULL)
+
+219           LOAD_CONST               1 ('Unsupported reward format: ')
+              LOAD_GLOBAL             15 (type + NULL)
+              LOAD_FAST                0 (rewards)
+              CALL                     1
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+
+218           CALL                     1
+              RAISE_VARARGS            1
+
+222   L2:     BUILD_LIST               0
+              STORE_FAST               1 (blue_rewards)
+
+224           LOAD_GLOBAL             16 (CAGE4MAPPOEnvironmentRunner)
+              LOAD_ATTR               18 (AGENT_NAMES)
+              GET_ITER
+      L3:     FOR_ITER               118 (to L5)
+              STORE_FAST               2 (agent)
+
+226           LOAD_FAST                0 (rewards)
+              LOAD_ATTR               21 (get + NULL|self)
+              LOAD_FAST                2 (agent)
+              BUILD_MAP                0
+              CALL                     2
+              STORE_FAST               3 (agent_rewards)
+
+228           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                3 (agent_rewards)
+              LOAD_GLOBAL             10 (dict)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L4)
+
+229           JUMP_BACKWARD           44 (to L3)
+
+231   L4:     LOAD_FAST                3 (agent_rewards)
+              LOAD_ATTR               21 (get + NULL|self)
+
+232           LOAD_CONST               2 ('BlueRewardMachine')
+              LOAD_CONST               3 (0)
+
+231           CALL                     2
+              STORE_FAST               4 (benchmark_reward)
+
+235           LOAD_FAST                3 (agent_rewards)
+              LOAD_ATTR               21 (get + NULL|self)
+
+236           LOAD_CONST               4 ('action_cost')
+              LOAD_CONST               3 (0)
+
+235           CALL                     2
+              STORE_FAST               5 (action_cost)
+
+239           LOAD_FAST                1 (blue_rewards)
+              LOAD_ATTR               23 (append + NULL|self)
+
+240           LOAD_GLOBAL              5 (float + NULL)
+              LOAD_FAST                4 (benchmark_reward)
+              CALL                     1
+              LOAD_GLOBAL              5 (float + NULL)
+              LOAD_FAST                5 (action_cost)
+              CALL                     1
+              BINARY_OP                0 (+)
+
+239           CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          120 (to L3)
+
+224   L5:     END_FOR
+              POP_TOP
+
+243           LOAD_FAST                1 (blue_rewards)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         1 (to L6)
+
+244           RETURN_CONST             5 (0.0)
+
+246   L6:     LOAD_GLOBAL              5 (float + NULL)
+              LOAD_GLOBAL              6 (np)
+              LOAD_ATTR               24 (mean)
+              PUSH_NULL
+              LOAD_FAST                1 (blue_rewards)
+              CALL                     1
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object check_episode_done at 0x00000223A5A8F670, file ".\mappo\environment_runner.py", line 252>:
+  --           MAKE_CELL                1 (dones)
+
+ 252           RESUME                   0
+
+ 254           LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_DEREF               1 (dones)
+               LOAD_GLOBAL              2 (bool)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR                6 (bool_)
+               BUILD_TUPLE              2
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       11 (to L1)
+
+ 255           LOAD_GLOBAL              3 (bool + NULL)
+               LOAD_DEREF               1 (dones)
+               CALL                     1
+               RETURN_VALUE
+
+ 257   L1:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_DEREF               1 (dones)
+               LOAD_GLOBAL              8 (dict)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L2)
+
+ 258           RETURN_CONST             1 (False)
+
+ 260   L2:     LOAD_CONST               2 ('__all__')
+               LOAD_DEREF               1 (dones)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       14 (to L3)
+
+ 261           LOAD_GLOBAL              3 (bool + NULL)
+               LOAD_DEREF               1 (dones)
+               LOAD_CONST               2 ('__all__')
+               BINARY_SUBSCR
+               CALL                     1
+               RETURN_VALUE
+
+ 263   L3:     LOAD_GLOBAL             11 (all + NULL)
+               LOAD_FAST                1 (dones)
+               BUILD_TUPLE              1
+               LOAD_CONST               3 (<code object <genexpr> at 0x00000223A5F30160, file ".\mappo\environment_runner.py", line 263>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+ 265           LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (AGENT_NAMES)
+               GET_ITER
+
+ 263           CALL                     0
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x00000223A5F30160, file ".\mappo\environment_runner.py", line 263>:
+  --           COPY_FREE_VARS           1
+
+ 263           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 265           GET_ITER
+       L2:     FOR_ITER                32 (to L3)
+               STORE_FAST               1 (agent)
+
+ 264           LOAD_GLOBAL              1 (bool + NULL)
+               LOAD_DEREF               2 (dones)
+               LOAD_ATTR                3 (get + NULL|self)
+               LOAD_FAST                1 (agent)
+               LOAD_CONST               0 (False)
+               CALL                     2
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           34 (to L2)
+
+ 265   L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object tensor_to_numpy at 0x00000223A5ED8F30, file ".\mappo\environment_runner.py", line 272>:
+272           RESUME                   0
+
+276           LOAD_FAST                0 (tensor)
+              LOAD_ATTR                1 (detach + NULL|self)
+              CALL                     0
+
+277           LOAD_ATTR                3 (cpu + NULL|self)
+              CALL                     0
+
+278           LOAD_ATTR                5 (numpy + NULL|self)
+              CALL                     0
+
+279           LOAD_ATTR                7 (copy + NULL|self)
+              CALL                     0
+
+275           RETURN_VALUE
+
+Disassembly of <code object store_experience at 0x00000223A5E754A0, file ".\mappo\environment_runner.py", line 286>:
+286           RESUME                   0
+
+298           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (continual_learning_manager)
+              POP_JUMP_IF_NOT_NONE     1 (to L1)
+
+299           RETURN_CONST             0 (None)
+
+302   L1:     LOAD_FAST                1 (agent_name)
+
+304           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (tensor_to_numpy + NULL|self)
+
+305           LOAD_FAST                2 (observation)
+
+304           CALL                     1
+
+308           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (tensor_to_numpy + NULL|self)
+
+309           LOAD_FAST                3 (global_state)
+
+308           CALL                     1
+
+312           LOAD_GLOBAL              5 (int + NULL)
+              LOAD_FAST                4 (selected_action)
+              LOAD_CONST               1 ('action')
+              BINARY_SUBSCR
+              CALL                     1
+
+314           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (tensor_to_numpy + NULL|self)
+
+315           LOAD_FAST                4 (selected_action)
+              LOAD_CONST               2 ('action_mask')
+              BINARY_SUBSCR
+
+314           CALL                     1
+
+318           LOAD_GLOBAL              7 (float + NULL)
+
+319           LOAD_FAST                4 (selected_action)
+              LOAD_CONST               3 ('log_prob')
+              BINARY_SUBSCR
+              LOAD_ATTR                9 (item + NULL|self)
+              CALL                     0
+
+318           CALL                     1
+
+322           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (tensor_to_numpy + NULL|self)
+
+323           LOAD_FAST                4 (selected_action)
+              LOAD_CONST               4 ('action_probs')
+              BINARY_SUBSCR
+
+322           CALL                     1
+
+326           LOAD_GLOBAL              7 (float + NULL)
+              LOAD_FAST                5 (reward)
+              CALL                     1
+
+328           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (tensor_to_numpy + NULL|self)
+
+329           LOAD_FAST                6 (next_observation)
+
+328           CALL                     1
+
+332           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (tensor_to_numpy + NULL|self)
+
+333           LOAD_FAST                7 (next_global_state)
+
+332           CALL                     1
+
+336           LOAD_GLOBAL             11 (bool + NULL)
+              LOAD_FAST                8 (done)
+              CALL                     1
+
+301           LOAD_CONST               5 (('agent_name', 'observation', 'global_state', 'action', 'action_mask', 'log_prob', 'action_probs', 'reward', 'next_observation', 'next_global_state', 'done'))
+              BUILD_CONST_KEY_MAP     11
+              STORE_FAST               9 (experience)
+
+339           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (continual_learning_manager)
+              LOAD_ATTR               13 (add_experience + NULL|self)
+
+340           LOAD_FAST                9 (experience)
+
+339           CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object run_historical_rehearsal at 0x00000223A5E6C2C0, file ".\mappo\environment_runner.py", line 347>:
+347           RESUME                   0
+
+353           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (continual_learning_manager)
+              POP_JUMP_IF_NOT_NONE    11 (to L1)
+
+354           LOAD_GLOBAL              3 (RuntimeError + NULL)
+
+355           LOAD_CONST               1 ('Continual Learning Manager is not configured')
+
+354           CALL                     1
+              RAISE_VARARGS            1
+
+359   L1:     LOAD_GLOBAL              5 (isinstance + NULL)
+              LOAD_FAST                1 (batch_size)
+              LOAD_GLOBAL              6 (bool)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        27 (to L2)
+
+360           LOAD_GLOBAL              5 (isinstance + NULL)
+              LOAD_FAST                1 (batch_size)
+              LOAD_GLOBAL              8 (int)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L2)
+
+361           LOAD_FAST                1 (batch_size)
+              LOAD_CONST               2 (0)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       11 (to L3)
+
+363   L2:     LOAD_GLOBAL             11 (ValueError + NULL)
+
+364           LOAD_CONST               3 ('batch_size must be a positive integer')
+
+363           CALL                     1
+              RAISE_VARARGS            1
+
+368   L3:     LOAD_GLOBAL              5 (isinstance + NULL)
+              LOAD_FAST                2 (rehearsal_coef)
+              LOAD_GLOBAL              6 (bool)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        60 (to L4)
+
+369           LOAD_GLOBAL              5 (isinstance + NULL)
+              LOAD_FAST                2 (rehearsal_coef)
+              LOAD_GLOBAL              8 (int)
+              LOAD_GLOBAL             12 (float)
+              BUILD_TUPLE              2
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       33 (to L4)
+
+370           LOAD_GLOBAL             14 (np)
+              LOAD_ATTR               16 (isfinite)
+              PUSH_NULL
+              LOAD_FAST                2 (rehearsal_coef)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L4)
+
+371           LOAD_FAST                2 (rehearsal_coef)
+              LOAD_CONST               2 (0)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       11 (to L5)
+
+373   L4:     LOAD_GLOBAL             11 (ValueError + NULL)
+
+374           LOAD_CONST               4 ('rehearsal_coef must be positive and finite')
+
+373           CALL                     1
+              RAISE_VARARGS            1
+
+377   L5:     BUILD_MAP                0
+              STORE_FAST               3 (rehearsal_results)
+
+379           LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (AGENT_NAMES)
+              GET_ITER
+      L6:     FOR_ITER                81 (to L8)
+              STORE_FAST               4 (agent_name)
+
+382           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (continual_learning_manager)
+
+383           LOAD_ATTR               21 (sample_historical_agent_batch + NULL|self)
+
+384           LOAD_FAST                4 (agent_name)
+
+385           LOAD_FAST                1 (batch_size)
+
+383           LOAD_CONST               5 (('agent_name', 'batch_size'))
+              CALL_KW                  2
+
+381           STORE_FAST               5 (historical_batch)
+
+389           LOAD_FAST                5 (historical_batch)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        10 (to L7)
+
+392           LOAD_CONST               6 ('SKIPPED')
+
+393           LOAD_CONST               7 ('No historical experiences available')
+
+394           LOAD_CONST               2 (0)
+
+391           LOAD_CONST               8 (('status', 'reason', 'samples_used'))
+              BUILD_CONST_KEY_MAP      3
+              LOAD_FAST_LOAD_FAST     52 (rehearsal_results, agent_name)
+              STORE_SUBSCR
+
+397           JUMP_BACKWARD           46 (to L6)
+
+399   L7:     LOAD_FAST                0 (self)
+              LOAD_ATTR               22 (trainer)
+              LOAD_ATTR               25 (rehearse + NULL|self)
+
+400           LOAD_FAST                4 (agent_name)
+
+401           LOAD_FAST                5 (historical_batch)
+
+402           LOAD_FAST                2 (rehearsal_coef)
+
+399           LOAD_CONST               9 (('agent_name', 'experiences', 'rehearsal_coef'))
+              CALL_KW                  3
+              STORE_FAST               6 (metrics)
+
+406           LOAD_CONST              10 ('status')
+              LOAD_CONST              11 ('COMPLETED')
+
+405           BUILD_MAP                1
+
+407           LOAD_FAST                6 (metrics)
+
+405           DICT_UPDATE              1
+              LOAD_FAST_LOAD_FAST     52 (rehearsal_results, agent_name)
+              STORE_SUBSCR
+              JUMP_BACKWARD           83 (to L6)
+
+379   L8:     END_FOR
+              POP_TOP
+
+411           LOAD_FAST                3 (rehearsal_results)
+
+413           LOAD_GLOBAL             27 (sum + NULL)
+              LOAD_CONST              12 (<code object <genexpr> at 0x00000223A5D6FAA0, file ".\mappo\environment_runner.py", line 413>)
+              MAKE_FUNCTION
+
+414           LOAD_FAST                3 (rehearsal_results)
+              LOAD_ATTR               29 (values + NULL|self)
+              CALL                     0
+              GET_ITER
+
+413           CALL                     0
+              CALL                     1
+
+418           LOAD_GLOBAL             27 (sum + NULL)
+              LOAD_CONST              13 (<code object <genexpr> at 0x00000223A5D6FBB0, file ".\mappo\environment_runner.py", line 418>)
+              MAKE_FUNCTION
+
+420           LOAD_FAST                3 (rehearsal_results)
+              LOAD_ATTR               29 (values + NULL|self)
+              CALL                     0
+              GET_ITER
+
+418           CALL                     0
+              CALL                     1
+
+410           LOAD_CONST              14 (('rehearsal_results', 'agents_rehearsed', 'total_samples_used'))
+              BUILD_CONST_KEY_MAP      3
+              RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x00000223A5D6FAA0, file ".\mappo\environment_runner.py", line 413>:
+ 413           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 414           GET_ITER
+       L2:     FOR_ITER                18 (to L5)
+               STORE_FAST               1 (result)
+
+ 415           LOAD_FAST                1 (result)
+               LOAD_CONST               0 ('status')
+               BINARY_SUBSCR
+               LOAD_CONST               1 ('COMPLETED')
+               COMPARE_OP              88 (bool(==))
+
+ 414   L3:     POP_JUMP_IF_TRUE         2 (to L4)
+               JUMP_BACKWARD           14 (to L2)
+       L4:     LOAD_CONST               2 (1)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           20 (to L2)
+       L5:     END_FOR
+               POP_TOP
+               RETURN_CONST             3 (None)
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L6 [0] lasti
+  L4 to L6 -> L6 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x00000223A5D6FBB0, file ".\mappo\environment_runner.py", line 418>:
+ 418           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 420           GET_ITER
+       L2:     FOR_ITER                23 (to L3)
+               STORE_FAST               1 (result)
+
+ 419           LOAD_FAST                1 (result)
+               LOAD_ATTR                1 (get + NULL|self)
+               LOAD_CONST               0 ('samples_used')
+               LOAD_CONST               1 (0)
+               CALL                     2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           25 (to L2)
+
+ 420   L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             2 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object detect_episode_drift at 0x00000223A5EB7B90, file ".\mappo\environment_runner.py", line 428>:
+428           RESUME                   0
+
+430           LOAD_FAST                2 (episode_steps)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+431           LOAD_GLOBAL              1 (ValueError + NULL)
+
+432           LOAD_CONST               2 ('episode_steps must be positive')
+
+431           CALL                     1
+              RAISE_VARARGS            1
+
+436   L1:     LOAD_GLOBAL              3 (float + NULL)
+              LOAD_FAST                1 (episode_reward)
+              CALL                     1
+              LOAD_GLOBAL              3 (float + NULL)
+              LOAD_FAST                2 (episode_steps)
+              CALL                     1
+              BINARY_OP               11 (/)
+
+435           STORE_FAST               3 (average_episode_reward)
+
+439           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (drift_detector)
+              LOAD_ATTR                7 (update + NULL|self)
+
+440           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (drift_stream_id)
+
+441           LOAD_FAST                3 (average_episode_reward)
+
+439           LOAD_CONST               3 (('stream_id', 'value'))
+              CALL_KW                  2
+              STORE_FAST               4 (drift_result)
+
+445           LOAD_CONST               4 ('average_team_reward_per_step')
+
+446           LOAD_FAST                3 (average_episode_reward)
+
+447           LOAD_FAST                4 (drift_result)
+              LOAD_CONST               5 ('drift_detected')
+              BINARY_SUBSCR
+
+448           LOAD_FAST                4 (drift_result)
+              LOAD_CONST               6 ('drift_event')
+              BINARY_SUBSCR
+
+449           LOAD_FAST                4 (drift_result)
+              LOAD_CONST               7 ('observation_count')
+              BINARY_SUBSCR
+
+444           LOAD_CONST               8 (('metric', 'observed_value', 'drift_detected', 'drift_event', 'observation_count'))
+              BUILD_CONST_KEY_MAP      5
+              RETURN_VALUE
+
+Disassembly of <code object process_drift_event at 0x00000223A5EEC7B0, file ".\mappo\environment_runner.py", line 456>:
+456           RESUME                   0
+
+458           LOAD_FAST                1 (drift_result)
+              LOAD_CONST               1 ('drift_detected')
+              BINARY_SUBSCR
+              TO_BOOL
+              POP_JUMP_IF_TRUE         7 (to L1)
+
+460           LOAD_CONST               2 (False)
+
+461           LOAD_CONST               3 ('No concept drift detected')
+
+462           LOAD_CONST               0 (None)
+
+463           LOAD_CONST               4 (0)
+
+459           LOAD_CONST               5 (('adaptation_triggered', 'reason', 'adaptation_request', 'consolidated_experiences'))
+              BUILD_CONST_KEY_MAP      4
+              RETURN_VALUE
+
+466   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (continual_learning_manager)
+              POP_JUMP_IF_NOT_NONE     7 (to L2)
+
+468           LOAD_CONST               2 (False)
+
+469           LOAD_CONST               6 ('Continual Learning Manager is not configured')
+
+470           LOAD_CONST               0 (None)
+
+471           LOAD_CONST               4 (0)
+
+467           LOAD_CONST               5 (('adaptation_triggered', 'reason', 'adaptation_request', 'consolidated_experiences'))
+              BUILD_CONST_KEY_MAP      4
+              RETURN_VALUE
+
+474   L2:     LOAD_FAST                1 (drift_result)
+              LOAD_CONST               7 ('drift_event')
+              BINARY_SUBSCR
+              STORE_FAST               2 (drift_event)
+
+476           LOAD_FAST                2 (drift_event)
+              POP_JUMP_IF_NOT_NONE    11 (to L3)
+
+477           LOAD_GLOBAL              3 (RuntimeError + NULL)
+
+478           LOAD_CONST               8 ('Drift detected but no drift event was returned')
+
+477           CALL                     1
+              RAISE_VARARGS            1
+
+482   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (continual_learning_manager)
+              LOAD_ATTR                5 (handle_drift_event + NULL|self)
+
+483           LOAD_FAST                2 (drift_event)
+
+482           CALL                     1
+
+481           STORE_FAST               3 (manager_result)
+
+487           LOAD_FAST                3 (manager_result)
+              LOAD_CONST               9 ('accepted')
+              BINARY_SUBSCR
+              TO_BOOL
+              POP_JUMP_IF_TRUE        10 (to L4)
+
+489           LOAD_CONST               2 (False)
+
+490           LOAD_FAST                3 (manager_result)
+              LOAD_CONST              10 ('reason')
+              BINARY_SUBSCR
+
+491           LOAD_CONST               0 (None)
+
+492           LOAD_CONST               4 (0)
+
+488           LOAD_CONST               5 (('adaptation_triggered', 'reason', 'adaptation_request', 'consolidated_experiences'))
+              BUILD_CONST_KEY_MAP      4
+              RETURN_VALUE
+
+498   L4:     LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (continual_learning_manager)
+
+499           LOAD_ATTR                7 (consolidate_experiences + NULL|self)
+              CALL                     0
+
+497           STORE_FAST               4 (consolidated)
+
+503           LOAD_CONST              11 (True)
+
+504           LOAD_CONST              12 ('Drift event registered; adaptation review required')
+
+505           LOAD_FAST                3 (manager_result)
+
+506           LOAD_CONST              13 ('adaptation_request')
+
+505           BINARY_SUBSCR
+
+508           LOAD_FAST                4 (consolidated)
+
+502           LOAD_CONST               5 (('adaptation_triggered', 'reason', 'adaptation_request', 'consolidated_experiences'))
+              BUILD_CONST_KEY_MAP      4
+              RETURN_VALUE
+
+Disassembly of <code object run_episode at 0x00000223A5E6BC70, file ".\mappo\environment_runner.py", line 515>:
+ 515            RESUME                   0
+
+ 517            LOAD_FAST                0 (self)
+                LOAD_ATTR                1 (reset_buffers + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 519            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (cyborg)
+                LOAD_ATTR                5 (reset + NULL|self)
+                LOAD_FAST                1 (seed)
+                LOAD_CONST               1 (('seed',))
+                CALL_KW                  1
+                POP_TOP
+
+ 523            LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (AGENT_NAMES)
+                GET_ITER
+
+ 521            LOAD_FAST_AND_CLEAR      2 (agent)
+                SWAP                     2
+        L1:     BUILD_MAP                0
+                SWAP                     2
+
+ 523            GET_ITER
+        L2:     FOR_ITER                20 (to L3)
+                STORE_FAST               2 (agent)
+
+ 522            LOAD_FAST_LOAD_FAST     32 (agent, self)
+                LOAD_ATTR                9 (get_agent_observation + NULL|self)
+                LOAD_FAST                2 (agent)
+                CALL                     1
+                MAP_ADD                  2
+                JUMP_BACKWARD           22 (to L2)
+
+ 523    L3:     END_FOR
+                POP_TOP
+
+ 521    L4:     STORE_FAST               3 (observations)
+                STORE_FAST               2 (agent)
+
+ 526            LOAD_CONST               2 (0.0)
+                STORE_FAST               4 (episode_reward)
+
+ 527            LOAD_CONST               3 (0)
+                STORE_FAST               5 (episode_steps)
+
+ 528            LOAD_CONST               4 (False)
+                STORE_FAST               6 (episode_done)
+
+ 529            LOAD_CONST               4 (False)
+                STORE_FAST               7 (truncated)
+
+ 531            LOAD_GLOBAL             11 (range + NULL)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               12 (max_steps)
+                CALL                     1
+                GET_ITER
+        L5:     EXTENDED_ARG             1
+                FOR_ITER               323 (to L14)
+                STORE_FAST               8 (step)
+
+ 533            LOAD_FAST                0 (self)
+                LOAD_ATTR               15 (get_global_state + NULL|self)
+                LOAD_FAST                3 (observations)
+                CALL                     1
+                STORE_FAST               9 (global_state)
+
+ 535            LOAD_FAST                0 (self)
+                LOAD_ATTR               17 (select_actions + NULL|self)
+                LOAD_FAST                3 (observations)
+                CALL                     1
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  171 (actions, selected)
+
+ 542            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (cyborg)
+                LOAD_ATTR               19 (parallel_step + NULL|self)
+                LOAD_FAST               10 (actions)
+                CALL                     1
+
+ 537            UNPACK_SEQUENCE          4
+
+ 538            STORE_FAST              12 (next_observations_raw)
+
+ 539            STORE_FAST              13 (rewards)
+
+ 540            STORE_FAST              14 (dones)
+
+ 541            STORE_FAST              15 (infos)
+
+ 544            LOAD_FAST                0 (self)
+                LOAD_ATTR               21 (extract_team_reward + NULL|self)
+                LOAD_FAST               13 (rewards)
+                CALL                     1
+                STORE_FAST              16 (team_reward)
+
+ 546            LOAD_FAST                4 (episode_reward)
+                LOAD_FAST               16 (team_reward)
+                BINARY_OP               13 (+=)
+                STORE_FAST               4 (episode_reward)
+
+ 548            LOAD_FAST                0 (self)
+                LOAD_ATTR               23 (check_episode_done + NULL|self)
+                LOAD_FAST               14 (dones)
+                CALL                     1
+                STORE_FAST               6 (episode_done)
+
+ 551            LOAD_FAST_LOAD_FAST    128 (step, self)
+                LOAD_ATTR               12 (max_steps)
+                LOAD_CONST               5 (1)
+                BINARY_OP               10 (-)
+                COMPARE_OP              72 (==)
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        7 (to L6)
+                POP_TOP
+
+ 552            LOAD_FAST                6 (episode_done)
+                TO_BOOL
+                UNARY_NOT
+
+ 550    L6:     STORE_FAST               7 (truncated)
+
+ 557            LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (AGENT_NAMES)
+                GET_ITER
+
+ 555            LOAD_FAST_AND_CLEAR      2 (agent)
+                SWAP                     2
+        L7:     BUILD_MAP                0
+                SWAP                     2
+
+ 557            GET_ITER
+        L8:     FOR_ITER                20 (to L9)
+                STORE_FAST               2 (agent)
+
+ 556            LOAD_FAST_LOAD_FAST     32 (agent, self)
+                LOAD_ATTR                9 (get_agent_observation + NULL|self)
+                LOAD_FAST                2 (agent)
+                CALL                     1
+                MAP_ADD                  2
+                JUMP_BACKWARD           22 (to L8)
+
+ 557    L9:     END_FOR
+                POP_TOP
+
+ 555   L10:     STORE_FAST              17 (next_observations)
+                STORE_FAST               2 (agent)
+
+ 560            LOAD_FAST                0 (self)
+                LOAD_ATTR               15 (get_global_state + NULL|self)
+
+ 561            LOAD_FAST               17 (next_observations)
+
+ 560            CALL                     1
+                STORE_FAST              18 (next_global_state)
+
+ 564            LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (AGENT_NAMES)
+                GET_ITER
+       L11:     FOR_ITER                82 (to L12)
+                STORE_FAST              19 (agent_name)
+
+ 566            LOAD_FAST               11 (selected)
+                LOAD_FAST               19 (agent_name)
+                BINARY_SUBSCR
+                STORE_FAST              20 (selected_action)
+
+ 568            LOAD_FAST                0 (self)
+                LOAD_ATTR               24 (buffers)
+                LOAD_FAST               19 (agent_name)
+                BINARY_SUBSCR
+                LOAD_ATTR               27 (add + NULL|self)
+
+ 569            LOAD_FAST                3 (observations)
+                LOAD_FAST               19 (agent_name)
+                BINARY_SUBSCR
+
+ 570            LOAD_FAST                9 (global_state)
+
+ 571            LOAD_FAST               20 (selected_action)
+                LOAD_CONST               6 ('action')
+                BINARY_SUBSCR
+
+ 572            LOAD_FAST               20 (selected_action)
+                LOAD_CONST               7 ('log_prob')
+                BINARY_SUBSCR
+
+ 573            LOAD_FAST               16 (team_reward)
+
+ 574            LOAD_FAST                6 (episode_done)
+
+ 575            LOAD_FAST               20 (selected_action)
+                LOAD_CONST               8 ('action_mask')
+                BINARY_SUBSCR
+
+ 568            LOAD_CONST               9 (('observation', 'global_state', 'action', 'log_prob', 'reward', 'done', 'action_mask'))
+                CALL_KW                  7
+                POP_TOP
+
+ 578            LOAD_FAST                0 (self)
+                LOAD_ATTR               29 (store_experience + NULL|self)
+
+ 579            LOAD_FAST               19 (agent_name)
+
+ 580            LOAD_FAST                3 (observations)
+                LOAD_FAST               19 (agent_name)
+                BINARY_SUBSCR
+
+ 581            LOAD_FAST                9 (global_state)
+
+ 582            LOAD_FAST               20 (selected_action)
+
+ 583            LOAD_FAST               16 (team_reward)
+
+ 584            LOAD_FAST               17 (next_observations)
+                LOAD_FAST               19 (agent_name)
+                BINARY_SUBSCR
+
+ 585            LOAD_FAST               18 (next_global_state)
+
+ 586            LOAD_FAST                6 (episode_done)
+
+ 578            LOAD_CONST              10 (('agent_name', 'observation', 'global_state', 'selected_action', 'reward', 'next_observation', 'next_global_state', 'done'))
+                CALL_KW                  8
+                POP_TOP
+                JUMP_BACKWARD           84 (to L11)
+
+ 564   L12:     END_FOR
+                POP_TOP
+
+ 589            LOAD_FAST               17 (next_observations)
+                STORE_FAST               3 (observations)
+
+ 591            LOAD_FAST                5 (episode_steps)
+                LOAD_CONST               5 (1)
+                BINARY_OP               13 (+=)
+                STORE_FAST               5 (episode_steps)
+
+ 593            LOAD_FAST                6 (episode_done)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        10 (to L13)
+                LOAD_FAST                7 (truncated)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L13)
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          324 (to L5)
+
+ 594   L13:     POP_TOP
+                JUMP_FORWARD             2 (to L15)
+
+ 531   L14:     END_FOR
+                POP_TOP
+
+ 596   L15:     LOAD_CONST               0 (None)
+                STORE_FAST              18 (next_global_state)
+
+ 598            LOAD_FAST                7 (truncated)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       17 (to L16)
+
+ 600            LOAD_FAST                0 (self)
+                LOAD_ATTR               15 (get_global_state + NULL|self)
+
+ 601            LOAD_FAST                3 (observations)
+
+ 600            CALL                     1
+                STORE_FAST              18 (next_global_state)
+
+ 605   L16:     LOAD_FAST                0 (self)
+                LOAD_ATTR               30 (trainer)
+                LOAD_ATTR               33 (update + NULL|self)
+
+ 606            LOAD_FAST                0 (self)
+                LOAD_ATTR               24 (buffers)
+
+ 607            LOAD_FAST               18 (next_global_state)
+
+ 605            LOAD_CONST              11 (('next_global_state',))
+                CALL_KW                  2
+                STORE_FAST              21 (training_metrics)
+
+ 611            LOAD_FAST                0 (self)
+                LOAD_ATTR               35 (detect_episode_drift + NULL|self)
+
+ 612            LOAD_FAST                4 (episode_reward)
+
+ 613            LOAD_FAST                5 (episode_steps)
+
+ 611            LOAD_CONST              12 (('episode_reward', 'episode_steps'))
+                CALL_KW                  2
+                STORE_FAST              22 (drift_result)
+
+ 617            LOAD_FAST                0 (self)
+                LOAD_ATTR               37 (process_drift_event + NULL|self)
+
+ 618            LOAD_FAST               22 (drift_result)
+
+ 617            CALL                     1
+                STORE_FAST              23 (adaptation_result)
+
+ 621            LOAD_CONST               0 (None)
+                STORE_FAST              24 (replay_statistics)
+
+ 623            LOAD_FAST                0 (self)
+                LOAD_ATTR               38 (continual_learning_manager)
+                POP_JUMP_IF_NONE        26 (to L17)
+
+ 626            LOAD_FAST                0 (self)
+                LOAD_ATTR               38 (continual_learning_manager)
+
+ 627            LOAD_ATTR               41 (get_replay_statistics + NULL|self)
+                CALL                     0
+
+ 625            STORE_FAST              24 (replay_statistics)
+
+ 631   L17:     LOAD_FAST                4 (episode_reward)
+
+ 632            LOAD_FAST                5 (episode_steps)
+
+ 633            LOAD_FAST                6 (episode_done)
+
+ 634            LOAD_FAST                7 (truncated)
+
+ 637            LOAD_FAST               22 (drift_result)
+                LOAD_CONST              13 ('observed_value')
+                BINARY_SUBSCR
+
+ 640            LOAD_FAST               21 (training_metrics)
+
+ 642            LOAD_FAST               22 (drift_result)
+
+ 644            LOAD_FAST               23 (adaptation_result)
+
+ 646            LOAD_FAST               24 (replay_statistics)
+
+ 630            LOAD_CONST              14 (('episode_reward', 'episode_steps', 'episode_done', 'truncated', 'average_team_reward_per_step', 'training_metrics', 'drift_detection', 'adaptation', 'replay_statistics'))
+                BUILD_CONST_KEY_MAP      9
+                RETURN_VALUE
+
+  --   L18:     SWAP                     2
+                POP_TOP
+
+ 521            SWAP                     2
+                STORE_FAST               2 (agent)
+                RERAISE                  0
+
+  --   L19:     SWAP                     2
+                POP_TOP
+
+ 555            SWAP                     2
+                STORE_FAST               2 (agent)
+                RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L18 [2]
+  L7 to L10 -> L19 [3]

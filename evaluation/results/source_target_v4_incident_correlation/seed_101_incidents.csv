@@ -1,0 +1,1 @@
+incident_id,simulation_step,blue_agent,hostname,remote_ip,remote_port,local_port,incident_severity,alert_count,indicator_count,event_types,original_severities,correlation_reason,original_alerts,attack_confirmed
