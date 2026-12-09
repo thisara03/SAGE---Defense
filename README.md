@@ -9,7 +9,7 @@ CAGE4 can return sparse observations containing an action result without repeati
 ### Key files
 
 - `environment/observation_adapter.py` — 16-feature host-observation encoder.
-- `environment/observation_memory.py` — per-agent, episode-scoped observation memory.
+- `environment/observation_memory.py` — per-agent, episode-scoped observation memory with host- and evidence-group-level freshness diagnostics.
 - `test_observation_memory.py` — focused unit tests.
 - `experiments/observation_memory_multiseed_audit.py` — read-only multi-seed diagnostic (seeds 100–104, up to 20 steps each).
 - `docs/observation_memory_integration.md` — implementation behavior and limitations.
@@ -24,7 +24,7 @@ From the repository root:
 python -m unittest test_observation_memory -v
 ```
 
-Recorded local verification: 6 tests passed.
+Recorded local verification: 8 tests passed before field-group freshness was added. Re-run the suite after pulling the latest changes; the current suite includes additional field-freshness tests.
 
 ## Run the multi-seed observation-memory audit
 
