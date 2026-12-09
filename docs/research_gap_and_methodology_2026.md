@@ -311,3 +311,21 @@ The original `host_age_steps` field remains for compatibility. No actor or criti
 The expanded audit now captures these field-group metrics at every observation step. This implementation is group-level: a partial nested update inside one group refreshes that group's timestamp. Nested key-level timestamps are not yet implemented.
 
 **Validation status:** the implementation and tests have been committed to GitHub, but the user must pull the latest commit and run local compilation and unit tests before the new field-group logic is marked locally validated. The extended audit must then be rerun to produce the first field-level freshness report.
+
+
+## 12. Results from the first field-group freshness profile
+
+The uploaded five-seed extraction (seeds 100–104, 20 steps each) contained 125 final agent/seed/evidence-group summaries and 2,110 host-field entries. Across all evidence groups, the weighted mean age was approximately 19.000 observation steps and 1,999/2,110 entries (94.7%) were in the 11+ age band.
+
+Per evidence group:
+- Interface: weighted mean 18.334; 91.2% in age 11+.
+- Processes: weighted mean 18.334; 91.2% in age 11+.
+- System info: weighted mean 18.334; 91.2% in age 11+.
+- Sessions: mean 20.000; 100% in age 11+.
+- User Info: mean 20.000; 100% in age 11+.
+
+Zero never-observed fields were recorded because all five evidence groups appeared in each initial host inventory. In contrast, Sessions and User Info had no refresh during the 20-step window after that initial observation. Interface, Processes, and System info had matching age distributions in this sample, consistent with their refresh events co-occurring.
+
+The metric measures the last step at which the field key was supplied, not the last step at which its content changed. The reported age distribution must not be interpreted as direct evidence that the stored host content was wrong, or as grounds for a TTL. The runs used deterministic action selection from the protected legacy episode-20 checkpoint and therefore remain observation diagnostics, not corrected-policy performance measurements.
+
+The immediate research priority is now to explain why field refresh events are concentrated in three groups, and whether the pattern is scenario-specific, action-dependent, or a property of CAGE4's observation schema. The next experiment should record incoming field-key presence and content equality separately, without changing policy inputs or action permissions.
