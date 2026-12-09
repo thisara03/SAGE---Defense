@@ -56,6 +56,10 @@ class ObservationMemoryTests(unittest.TestCase):
         self.assertEqual(status["latest_success"], "TRUE")
         self.assertEqual(status["latest_action"], "Monitor")
         self.assertEqual(status["max_host_age_steps"], 1)
+        self.assertEqual(
+            status["host_field_age_steps"]["host_a"],
+            {field: 1 for field in self.memory.host_record_keys},
+        )
 
     def test_host_age_increases_when_host_is_not_reobserved(self):
         self.memory.update(
@@ -129,6 +133,60 @@ class ObservationMemoryTests(unittest.TestCase):
         self.assertEqual(features.shape, (16,))
         self.assertEqual(float(features[4]), 0.0)
 
+        field_ages = self.memory.status(
+            "blue_agent_0"
+        )["host_field_age_steps"]["host_a"]
+
+        self.assertEqual(field_ages["Sessions"], 0)
+        for field_name in (
+            set(self.memory.host_record_keys) - {"Sessions"}
+        ):
+            self.assertEqual(field_ages[field_name], 1)
+
+    def test_field_ages_are_independent_for_partial_host_updates(self):
+        self.memory.update(
+            "blue_agent_0",
+            {"host_a": self.host_record()},
+        )
+        self.memory.update(
+            "blue_agent_0",
+            {"success": "IN_PROGRESS"},
+        )
+        self.memory.update(
+            "blue_agent_0",
+            {"host_a": {"Processes": [{"PID": 456}]}},
+        )
+
+        status = self.memory.status("blue_agent_0")
+        field_ages = status["host_field_age_steps"]["host_a"]
+
+        self.assertEqual(status["host_age_steps"]["host_a"], 0)
+        self.assertEqual(field_ages["Processes"], 0)
+
+        for field_name in (
+            set(self.memory.host_record_keys) - {"Processes"}
+        ):
+            self.assertEqual(field_ages[field_name], 2)
+
+        self.assertEqual(status["host_unobserved_fields"]["host_a"], [])
+
+    def test_never_observed_evidence_fields_are_marked_unknown(self):
+        self.memory.update(
+            "blue_agent_0",
+            {"host_a": {"Processes": [{"PID": 456}]}},
+        )
+
+        status = self.memory.status("blue_agent_0")
+
+        self.assertEqual(
+            status["host_field_age_steps"]["host_a"],
+            {"Processes": 0},
+        )
+        self.assertEqual(
+            set(status["host_unobserved_fields"]["host_a"]),
+            set(self.memory.host_record_keys) - {"Processes"},
+        )
+
     def test_memory_is_isolated_between_agents(self):
         self.memory.update(
             "blue_agent_0",
@@ -142,6 +200,10 @@ class ObservationMemoryTests(unittest.TestCase):
 
         self.assertEqual(len(self.memory.snapshot("blue_agent_0")), 1)
         self.assertEqual(len(self.memory.snapshot("blue_agent_1")), 0)
+        self.assertEqual(
+            self.memory.status("blue_agent_1")["host_field_age_steps"],
+            {},
+        )
         self.assertFalse((agent_1_features > 0).any())
 
     def test_reset_clears_only_selected_agent(self):
@@ -158,7 +220,15 @@ class ObservationMemoryTests(unittest.TestCase):
         self.memory.reset("blue_agent_0")
 
         self.assertEqual(self.memory.snapshot("blue_agent_0"), {})
+        self.assertEqual(
+            self.memory.status("blue_agent_0")["host_field_age_steps"],
+            {},
+        )
         self.assertEqual(len(self.memory.snapshot("blue_agent_1")), 1)
+        self.assertEqual(
+            set(self.memory.status("blue_agent_1")["host_field_age_steps"]["host_b"]),
+            set(self.memory.host_record_keys),
+        )
 
         zero_features = self.memory.update(
             "blue_agent_0",
