@@ -69,3 +69,43 @@ The experiment remains read-only with respect to model parameters and checkpoint
 ## Current validation boundary
 
 The eight observation-memory unit tests have passed locally. The extended multi-seed profile still requires a fresh local run after pulling the updated experiment script. No training or standard policy evaluation is part of this phase.
+
+
+## Multi-seed host-age findings (report: 2026-12-09 23:47:18)
+
+The five-seed report contained 25 agent/seed combinations and 422 host-inventory entries when host counts are summed across those combinations. These are repeated agent/seed observations, not 422 unique physical hosts.
+
+Aggregate calculations from the report:
+- Weighted mean final host age: approximately 18.33 observation steps.
+- 385 of 422 inventory entries (approximately 91.2%) were in the 11+ age band.
+- 397 of 422 (approximately 94.1%) were in the 6–10 or 11+ bands.
+- All 25 agent/seed combinations had a final median host age of 20 steps.
+- There were 62 known-host reobservation events; 60 occurred when the previous host age was greater than zero.
+
+By agent, the weighted mean age and share of entries in the 11+ band were:
+- blue_agent_0: 19.20 steps; 96.7%.
+- blue_agent_1: 16.02 steps; 76.8%.
+- blue_agent_2: 19.20 steps; 98.3%.
+- blue_agent_3: 19.09 steps; 95.4%.
+- blue_agent_4: 18.20 steps; 90.1%.
+
+These values describe how long records went without being re-observed in this particular deterministic 20-step audit. They do not establish that the underlying host state was incorrect or had changed. The legacy checkpoint drove the action-selection path, so these results are not evidence of corrected-policy effectiveness or representative agent performance.
+
+## Field-group freshness diagnostics
+
+The memory implementation now includes a separate timestamp map for each recognised top-level evidence group:
+- System info
+- Interface
+- Sessions
+- Processes
+- User Info
+
+The diagnostic status API exposes:
+- `host_field_age_steps`: age in agent observation steps for each field group that has been observed;
+- `host_unobserved_fields`: recognised evidence groups that have not yet been observed for a known host.
+
+An omitted field retains its previous timestamp. An explicitly supplied field refreshes its timestamp, including a supplied empty list. A field never observed is represented as unknown/unobserved and is not assigned age zero. Existing `host_age_steps` remains available for compatibility.
+
+This is evidence-group-level freshness, not yet nested-attribute freshness. If a sub-dictionary such as `System info` is itself partially updated, the group timestamp currently refreshes when that top-level group is supplied. Nested-path timestamps would be a possible later refinement if CAGE4 emits meaningful partial updates within those groups.
+
+The multi-seed audit now records per-step field-group age summaries and separate counts of never-observed fields. This extension requires local syntax checks, unit tests, and a fresh report run before its output can be treated as validated.
