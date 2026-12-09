@@ -296,3 +296,18 @@ Do not:
 4. F. Contractor, L. Li, and R. Al Mallah, "Learning to Communicate in Multi-Agent Reinforcement Learning for Autonomous Cyber Defence," arXiv:2507.14658, 2025. https://arxiv.org/abs/2507.14658
 5. I. J. King, B. Bowman, and H. H. Huang, "Automated Cyber Defense with Generalizable Graph-based Reinforcement Learning Agents," arXiv:2509.16151, 2025. https://arxiv.org/abs/2509.16151
 6. A. Tahir, K. Cui, B. Alt, A. Rizk, and H. Koeppl, "Collaborative Optimization of the Age of Information under Partial Observability," arXiv:2312.12977, 2023. https://arxiv.org/abs/2312.12977
+
+
+## 11. New host-evidence group freshness implementation
+
+Following the five-seed host-age report, the implementation has been extended with diagnostic timestamps for the recognised top-level evidence groups: `System info`, `Interface`, `Sessions`, `Processes`, and `User Info`.
+
+The additional status keys are:
+- `host_field_age_steps`: per-host age values for evidence groups that have been observed;
+- `host_unobserved_fields`: recognised evidence groups not yet observed for each known host.
+
+The original `host_age_steps` field remains for compatibility. No actor or critic input dimensions, policies, action permissions, or checkpoint files have been changed.
+
+The expanded audit now captures these field-group metrics at every observation step. This implementation is group-level: a partial nested update inside one group refreshes that group's timestamp. Nested key-level timestamps are not yet implemented.
+
+**Validation status:** the implementation and tests have been committed to GitHub, but the user must pull the latest commit and run local compilation and unit tests before the new field-group logic is marked locally validated. The extended audit must then be rerun to produce the first field-level freshness report.
