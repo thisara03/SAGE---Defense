@@ -24,6 +24,7 @@ DEFAULT_RESULT_KEYS = frozenset({"success", "action"})
 class _AgentMemory:
     hosts: Dict[str, dict] = field(default_factory=dict)
     host_last_seen_step: Dict[str, int] = field(default_factory=dict)
+    host_field_last_seen_step: Dict[str, Dict[str, int]] = field(default_factory=dict)
     observation_step: int = 0
     raw_observation_count: int = 0
     host_update_count: int = 0
@@ -168,6 +169,17 @@ class ObservationMemory:
                 memory.observation_step
             )
 
+            # Track freshness independently for each supplied evidence group.
+            # Omitted fields keep their previous timestamps; an explicitly
+            # supplied empty list is still a fresh, authoritative snapshot.
+            field_timestamps = (
+                memory.host_field_last_seen_step.setdefault(hostname, {})
+            )
+
+            for field_name in self.host_record_keys:
+                if field_name in host_data:
+                    field_timestamps[field_name] = memory.observation_step
+
             host_updates += 1
 
         memory.host_update_count += host_updates
@@ -205,6 +217,23 @@ class ObservationMemory:
             in memory.host_last_seen_step.items()
         }
 
+        host_field_age_steps = {
+            hostname: {
+                field_name: memory.observation_step - last_seen
+                for field_name, last_seen in field_timestamps.items()
+            }
+            for hostname, field_timestamps
+            in memory.host_field_last_seen_step.items()
+        }
+
+        host_unobserved_fields = {
+            hostname: sorted(
+                self.host_record_keys - set(field_timestamps)
+            )
+            for hostname, field_timestamps
+            in memory.host_field_last_seen_step.items()
+        }
+
         return {
             "agent_name": agent_name,
             "observation_step": memory.observation_step,
@@ -214,5 +243,7 @@ class ObservationMemory:
             "latest_success": memory.latest_success,
             "latest_action": memory.latest_action,
             "host_age_steps": ages,
+            "host_field_age_steps": host_field_age_steps,
+            "host_unobserved_fields": host_unobserved_fields,
             "max_host_age_steps": max(ages.values(), default=None),
         }
