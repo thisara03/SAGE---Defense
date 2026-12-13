@@ -1,4 +1,3 @@
-
 from datetime import datetime, timezone
 from copy import deepcopy
 
@@ -160,6 +159,15 @@ class ContinualLearningManager:
 
         return deepcopy(batch)
 
+    def sample_replay_batch(self, batch_size):
+        """Sample a balanced batch from historical and recent experiences.
+
+        The underlying ExperienceReplay component enforces batch-size
+        validation, historical/recent balance, and deep-copy semantics.
+        """
+
+        return self.experience_replay.sample(batch_size)
+
     def consolidate_experiences(self, count=None):
         """
         Move recent experiences into historical replay storage.
@@ -247,7 +255,7 @@ class ContinualLearningManager:
         )
 
         return deepcopy(request)
-    
+
     def _snapshot_promotion_state(self):
         """
         Capture continual-learning state before policy promotion.
@@ -255,6 +263,7 @@ class ContinualLearningManager:
         This snapshot allows the controller to restore the original
         request and policy history if cross-manager promotion fails.
         """
+
         return {
             "adaptation_requests": deepcopy(
                 self.adaptation_requests
@@ -291,7 +300,6 @@ class ContinualLearningManager:
         self.policy_history = deepcopy(
             snapshot["policy_history"]
         )
-
 
     def promote_policy(self, request_id):
 
