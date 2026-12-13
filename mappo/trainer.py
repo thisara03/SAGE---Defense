@@ -1,4 +1,3 @@
-
 import torch
 import torch.nn.functional as F
 from torch.optim import Adam
@@ -41,37 +40,113 @@ class MAPPOTrainer:
         self.epochs = epochs
 
     def calculate_gae(self, rewards, dones, values, next_value):
+        """Calculate Generalized Advantage Estimation.
 
-        advantages = []
-        gae = 0.0
+        Supports both Python sequences and PyTorch tensors. When at least
+        one input is a tensor, the returned advantages and returns are
+        tensors on the same device and with a compatible floating dtype.
+        When all inputs are non-tensor values, the outputs are Python lists
+        for compatibility with the original MAPPO update implementation.
 
-        values = values + [next_value]
+        ``dones`` must indicate true episode termination. For a time-limit
+        truncation, pass 0.0 so that ``next_value`` is used for bootstrapping.
+        """
 
-        for step in reversed(range(len(rewards))):
+        tensor_input = any(
+            torch.is_tensor(item)
+            for item in (rewards, dones, values, next_value)
+        )
+
+        reference = next(
+            (
+                item for item in (rewards, dones, values, next_value)
+                if torch.is_tensor(item)
+            ),
+            None
+        )
+
+        if reference is not None:
+            device = reference.device
+            dtype = (
+                reference.dtype
+                if torch.is_floating_point(reference)
+                else torch.float32
+            )
+        else:
+            device = torch.device("cpu")
+            dtype = torch.float32
+
+        rewards_t = torch.as_tensor(
+            rewards,
+            dtype=dtype,
+            device=device
+        ).reshape(-1)
+
+        dones_t = torch.as_tensor(
+            dones,
+            dtype=dtype,
+            device=device
+        ).reshape(-1)
+
+        values_t = torch.as_tensor(
+            values,
+            dtype=dtype,
+            device=device
+        ).reshape(-1)
+
+        next_value_t = torch.as_tensor(
+            next_value,
+            dtype=dtype,
+            device=device
+        ).reshape(-1)
+
+        if next_value_t.numel() != 1:
+            raise ValueError("next_value must contain exactly one value")
+
+        if not (
+            rewards_t.numel()
+            == dones_t.numel()
+            == values_t.numel()
+        ):
+            raise ValueError(
+                "rewards, dones and values must have equal lengths"
+            )
+
+        values_extended = torch.cat(
+            (values_t, next_value_t)
+        )
+
+        advantages = torch.zeros_like(rewards_t)
+        gae = torch.zeros((), dtype=dtype, device=device)
+
+        for step in reversed(range(rewards_t.numel())):
+
+            non_terminal = 1.0 - dones_t[step]
 
             delta = (
-                rewards[step]
-                + self.gamma * values[step + 1]
-                * (1.0 - dones[step])
-                - values[step]
+                rewards_t[step]
+                + self.gamma
+                * values_extended[step + 1]
+                * non_terminal
+                - values_extended[step]
             )
 
             gae = (
                 delta
                 + self.gamma
                 * self.gae_lambda
-                * (1.0 - dones[step])
+                * non_terminal
                 * gae
             )
 
-            advantages.insert(0, gae)
+            advantages[step] = gae
 
-        returns = [
-            advantage + value
-            for advantage, value in zip(advantages, values[:-1])
-        ]
+        returns = advantages + values_t
 
-        return advantages, returns
+        if tensor_input:
+            return advantages, returns
+
+        return advantages.tolist(), returns.tolist()
 
     def update(self, buffers, next_global_state=None):
 
